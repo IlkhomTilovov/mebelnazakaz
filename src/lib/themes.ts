@@ -24,6 +24,12 @@ export interface ThemeColors {
   darkWood: string;
   goldAccent: string;
   sageGreen: string;
+  /* Optional — legacy themes may not define these */
+  mediaForeground?: string;
+  success?: string;
+  successForeground?: string;
+  whatsapp?: string;
+  whatsappForeground?: string;
 }
 
 export interface ThemeTypography {

@@ -36,6 +36,11 @@ const DEFAULT_ACTIVE_THEME: Theme = {
     darkWood: '210 20% 15%',
     goldAccent: '45 93% 47%',
     sageGreen: '142 76% 36%',
+    mediaForeground: '0 0% 100%',
+    success: '142 71% 45%',
+    successForeground: '0 0% 100%',
+    whatsapp: '142 70% 42%',
+    whatsappForeground: '0 0% 100%',
   },
   typography: {
     fontSans: 'Manrope, system-ui, sans-serif',
@@ -106,6 +111,7 @@ export const applyThemeToDocument = (theme: Theme) => {
   const root = document.documentElement;
   
   Object.entries(theme.colorPalette).forEach(([key, value]) => {
+    if (!value) return;
     const cssVar = key.replace(/([A-Z])/g, '-$1').toLowerCase();
     root.style.setProperty(`--${cssVar}`, value);
   });

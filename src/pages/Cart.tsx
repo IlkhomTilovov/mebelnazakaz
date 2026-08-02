@@ -148,7 +148,7 @@ export default function Cart() {
                   asChild
                   size="lg"
                   variant="outline"
-                  className="w-full gap-2 rounded-lg md:rounded-full bg-green-500 hover:bg-green-600 text-white border-0 h-11 md:h-12"
+                  className="w-full gap-2 rounded-lg md:rounded-full bg-whatsapp hover:bg-whatsapp/90 text-whatsapp-foreground border-0 h-11 md:h-12"
                 >
                   <a href={`https://wa.me/998901234567?text=${generateWhatsAppMessage()}`} target="_blank" rel="noopener noreferrer">
                     <MessageCircle className="w-4 h-4 md:w-5 md:h-5" /> {t.cart.sendWhatsApp}

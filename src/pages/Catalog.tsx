@@ -323,10 +323,10 @@ export default function Catalog() {
             <img src={setImage} alt={language === 'uz' ? setTitle.uz : setTitle.ru} width={1600} height={533} fetchpriority="high" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/10" />
             <div className="absolute inset-0 flex flex-col justify-end p-6 md:p-12">
-              <p className="text-white/80 text-sm md:text-base mb-2">
+              <p className="text-media-foreground/80 text-sm md:text-base mb-2">
                 {language === 'uz' ? 'Setlar to\'plami' : 'Набор сетов'}
               </p>
-              <h1 className="font-serif text-3xl md:text-5xl font-bold text-white">
+              <h1 className="font-serif text-3xl md:text-5xl font-bold text-media-foreground">
                 {language === 'uz' ? setTitle.uz : setTitle.ru}
               </h1>
             </div>
@@ -403,13 +403,13 @@ export default function Catalog() {
                     {drawerSectionId ? (
                       <button
                         onClick={() => setDrawerSectionId(null)}
-                        className="w-9 h-9 rounded-full bg-neutral-100 flex items-center justify-center hover:bg-neutral-200"
+                        className="w-9 h-9 rounded-full bg-muted flex items-center justify-center hover:bg-muted/70"
                         aria-label="back"
                       >
                         <ChevronLeft className="w-4 h-4" />
                       </button>
                     ) : (
-                      <span className="w-9 h-9 rounded-full bg-neutral-100 flex items-center justify-center">
+                      <span className="w-9 h-9 rounded-full bg-muted flex items-center justify-center">
                         <LayoutGrid className="w-4 h-4" />
                       </span>
                     )}
@@ -436,7 +436,7 @@ export default function Catalog() {
                           });
                           setCatalogDrawerOpen(false);
                         }}
-                        className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-colors hover:bg-neutral-100 text-neutral-900"
+                        className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-colors hover:bg-muted text-foreground"
                       >
                         <LayoutGrid className="w-[18px] h-[18px]" strokeWidth={1.75} />
                         <span className="text-sm font-medium">
@@ -444,9 +444,9 @@ export default function Catalog() {
                         </span>
                       </button>
 
-                      <div className="my-3 border-t border-neutral-200" />
+                      <div className="my-3 border-t border-border" />
 
-                      <p className="px-3 mb-1.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-neutral-400">
+                      <p className="px-3 mb-1.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                         {language === 'uz' ? "Bo'limlar" : 'Разделы'}
                       </p>
                       <ul className="space-y-0.5">
@@ -467,10 +467,10 @@ export default function Catalog() {
                             <li key={section.id}>
                               <button
                                 onClick={() => setDrawerSectionId(section.id)}
-                                className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left hover:bg-neutral-100 text-neutral-900"
+                                className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left hover:bg-muted text-foreground"
                               >
                                 <span className="text-sm font-medium">{section.name}</span>
-                                <ChevronRight className="w-4 h-4 text-neutral-400" />
+                                <ChevronRight className="w-4 h-4 text-muted-foreground" />
                               </button>
                             </li>
                           ))}
@@ -489,7 +489,7 @@ export default function Catalog() {
                         return (
                           <li key={parent.id}>
                             <div className={`group flex items-stretch rounded-xl overflow-hidden ${
-                              isActive ? 'bg-neutral-100' : 'hover:bg-neutral-50'
+                              isActive ? 'bg-muted' : 'hover:bg-muted/50'
                             }`}>
                               <button
                                 onClick={() => {
@@ -516,16 +516,16 @@ export default function Catalog() {
                                     className="w-9 h-9 rounded-lg object-cover shrink-0"
                                   />
                                 ) : (
-                                  <span className="w-9 h-9 rounded-lg bg-neutral-100 shrink-0" />
+                                  <span className="w-9 h-9 rounded-lg bg-muted shrink-0" />
                                 )}
-                                <span className="text-sm font-medium text-neutral-900 truncate">
+                                <span className="text-sm font-medium text-foreground truncate">
                                   {language === 'uz' ? parent.name_uz : parent.name_ru}
                                 </span>
                               </button>
                               {hasSubs && (
                                 <button
                                   onClick={() => setExpandedParents(prev => ({ ...prev, [parent.id]: !isExpanded }))}
-                                  className="px-3 flex items-center text-neutral-400 hover:text-neutral-900"
+                                  className="px-3 flex items-center text-muted-foreground hover:text-foreground"
                                   aria-label="toggle"
                                 >
                                   <ChevronDown className={`w-4 h-4 transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
@@ -533,7 +533,7 @@ export default function Catalog() {
                               )}
                             </div>
                             {hasSubs && isExpanded && (
-                              <ul className="ml-12 mt-0.5 mb-1 border-l border-neutral-200 pl-3">
+                              <ul className="ml-12 mt-0.5 mb-1 border-l border-border pl-3">
                                 {subs.map(sub => (
                                   <li key={sub.id}>
                                     <button
@@ -551,7 +551,7 @@ export default function Catalog() {
                                       className={`w-full text-left text-[13px] px-2 py-1.5 rounded-md transition-colors ${
                                         sidebarFilters.categoryId === sub.id
                                           ? 'text-primary font-medium'
-                                          : 'text-neutral-600 hover:text-neutral-900'
+                                          : 'text-muted-foreground hover:text-foreground'
                                       }`}
                                     >
                                       {language === 'uz' ? sub.name_uz : sub.name_ru}
@@ -566,7 +566,7 @@ export default function Catalog() {
                     </ul>
                   )}
                 </div>
-                <div className="px-5 py-4 border-t border-neutral-200 text-[11px] uppercase tracking-[0.14em] text-neutral-400">
+                <div className="px-5 py-4 border-t border-border text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
                   ORSI HOME · Mebel
                 </div>
               </SheetContent>

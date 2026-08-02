@@ -16,8 +16,8 @@ export default function ThankYou() {
     <div id="hero" className="min-h-screen flex items-center justify-center py-12 px-4">
       <div className="max-w-md w-full text-center">
         {/* Success Icon */}
-        <div className="w-24 h-24 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-6">
-          <CheckCircle className="w-12 h-12 text-green-600" />
+        <div className="w-24 h-24 rounded-full bg-success/15 flex items-center justify-center mx-auto mb-6">
+          <CheckCircle className="w-12 h-12 text-success" />
         </div>
 
         {/* Title */}

@@ -66,7 +66,7 @@ export function VideoPlayerModal({ isOpen, onClose, videoUrl, platform }: VideoP
       {/* Close button */}
       <button
         onClick={onClose}
-        className="absolute top-4 right-4 z-50 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+        className="absolute top-4 right-4 z-50 p-3 rounded-full bg-media-foreground/10 hover:bg-media-foreground/20 text-media-foreground transition-colors"
         aria-label="Yopish"
       >
         <X className="w-6 h-6" />
@@ -88,8 +88,8 @@ export function VideoPlayerModal({ isOpen, onClose, videoUrl, platform }: VideoP
         {isLoading && (
           <div className="absolute inset-0 flex items-center justify-center bg-black rounded-xl z-10">
             <div className="text-center">
-              <Loader2 className="w-12 h-12 animate-spin text-white/60 mx-auto mb-2" />
-              <p className="text-white/60 text-sm">Video yuklanmoqda...</p>
+              <Loader2 className="w-12 h-12 animate-spin text-media-foreground/60 mx-auto mb-2" />
+              <p className="text-media-foreground/60 text-sm">Video yuklanmoqda...</p>
             </div>
           </div>
         )}
@@ -122,7 +122,7 @@ export function VideoPlayerModal({ isOpen, onClose, videoUrl, platform }: VideoP
 
       {/* Mobile swipe hint */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 md:hidden">
-        <p className="text-white/40 text-xs">Yopish uchun tepaga bosing</p>
+        <p className="text-media-foreground/40 text-xs">Yopish uchun tepaga bosing</p>
       </div>
     </div>
   );

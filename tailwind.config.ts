@@ -68,6 +68,18 @@ export default {
         gold: {
           accent: "hsl(var(--gold-accent))",
         },
+        sage: {
+          green: "hsl(var(--sage-green))",
+        },
+        "media-foreground": "hsl(var(--media-foreground))",
+        success: {
+          DEFAULT: "hsl(var(--success))",
+          foreground: "hsl(var(--success-foreground))",
+        },
+        whatsapp: {
+          DEFAULT: "hsl(var(--whatsapp))",
+          foreground: "hsl(var(--whatsapp-foreground))",
+        },
       },
       fontFamily: {
         sans: ['Manrope', 'system-ui', 'sans-serif'],
