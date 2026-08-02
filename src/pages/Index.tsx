@@ -13,6 +13,7 @@ import { HeroCarousel } from '@/components/HeroCarousel';
 import { useState, useRef, useEffect } from 'react';
 import { getPageSeo } from '@/lib/pageSeo';
 import { PROMO_ICONS } from '@/lib/promoIcons';
+import { CollectionBanners, DiscountBanner, InspirationSection, FeatureStrip } from '@/components/home/HomeSections';
 
 
 import serviceKitchen from '@/assets/service-kitchen.jpg';
