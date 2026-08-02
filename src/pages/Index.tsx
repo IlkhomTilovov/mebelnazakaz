@@ -315,7 +315,7 @@ export default function Index() {
   const { products: featuredProducts } = useFeaturedProducts(4, shouldLoadBelowFoldData);
   const { categories, loading: categoriesLoading } = useCategories(shouldLoadBelowFoldData);
   const { data: dbPromoTiles = [] } = usePromoTiles();
-  const { sets, productsBySet, loading: setsLoading } = useActiveSets(shouldLoadBelowFoldData);
+  const { sets, productsBySet, loading: setsLoading } = useActiveSets(true);
 
   // Toifalarda eski hardcoded/fallback rasmlar umuman ko'rsatilmaydi.
   const categoriesLoaded = shouldLoadBelowFoldData && !categoriesLoading;
