@@ -38,6 +38,13 @@
     --dark-wood: 210 20% 15%;
     --gold-accent: 45 93% 47%;
     --sage-green: 142 76% 36%;
+    /* Media overlay text (always readable on dark image overlays) */
+    --media-foreground: 0 0% 100%;
+    /* Status / channel colors — theme-driven */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --whatsapp: 142 70% 42%;
+    --whatsapp-foreground: 0 0% 100%;
     --radius: 0.5rem;
     --button-radius: 0.5rem;
     --card-radius: 0.5rem;
