@@ -32,6 +32,7 @@ export default function Catalog() {
   const setId = searchParams.get('set') || '';
   const initialPage = parseInt(searchParams.get('page') || '1', 10);
   const sectionParam = searchParams.get('section') || '';
+  const discountedParam = searchParams.get('discounted') === '1';
 
   const [setProductIds, setSetProductIds] = useState<string[] | null>(null);
   const [setTitle, setSetTitle] = useState<{ uz: string; ru: string } | null>(null);
@@ -84,7 +85,7 @@ export default function Catalog() {
     furLengths: [],
     applications: [],
     inStock: false,
-    discounted: false,
+    discounted: discountedParam,
   });
 
   // Sync price max with filter options until the user explicitly changes it
@@ -173,18 +174,18 @@ export default function Catalog() {
     if (sidebarFilters.colors.length > 0) f.colors = sidebarFilters.colors;
     if (sidebarFilters.furLengths.length > 0) f.furLengths = sidebarFilters.furLengths;
     if (sidebarFilters.inStock) f.inStock = true;
-    if (sidebarFilters.discounted) f.discounted = true;
+    if (sidebarFilters.discounted || discountedParam) f.discounted = true;
     if (promoTileId) f.promoTileId = promoTileId;
 
     return f;
-  }, [debouncedSearch, sidebarFilters, filterOptions.maxPrice, promoTileId, setId, setProductIds, priceTouched, categories, resolvedSectionId, sectionCategoryIds]);
+  }, [debouncedSearch, sidebarFilters, filterOptions.maxPrice, promoTileId, discountedParam, setId, setProductIds, priceTouched, categories, resolvedSectionId, sectionCategoryIds]);
 
 
   const { products, totalCount, totalPages, loading: productsLoading } = useProducts(currentPage, filters, PAGE_SIZE);
 
   // Show the catalog sections overview when no filters/search/set are active and sections exist.
   const showSectionsOverview =
-    !setTitle && !promoTileId && !debouncedSearch && !sectionParam && sidebarFilters.categoryId === 'all' && sections.length > 0;
+    !setTitle && !promoTileId && !discountedParam && !debouncedSearch && !sectionParam && sidebarFilters.categoryId === 'all' && sections.length > 0;
 
   // Treat as loading while the URL category slug hasn't synced into local filters yet
   // to avoid showing stale products from the previous category.

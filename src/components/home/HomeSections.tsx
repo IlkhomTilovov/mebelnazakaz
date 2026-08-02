@@ -135,7 +135,7 @@ export function DiscountBanner({
               </span>
             </h2>
             <Button asChild size="lg" className="mt-8 rounded-full px-8 gap-2">
-              <Link to="/catalog">
+              <Link to="/catalog?discounted=1">
                 {language === 'uz' ? 'Taklifni olish' : 'Получить предложение'}
                 <ArrowRight className="w-4 h-4" />
               </Link>
