@@ -411,15 +411,9 @@ export default function Index() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* ============ HERO (DB-driven carousel banner) ============ */}
-      <section className="container mx-auto px-4 lg:px-8 pt-6 lg:pt-10">
-        <div className="grid grid-cols-1 gap-6">
-          <HeroCarousel
-            fallbackImage="https://ueikzlqomhkbwyhfjbsf.supabase.co/storage/v1/object/public/product-images/site-content/hero_product_image-1780844788828.webp"
-            fallbackMobileImage="https://ueikzlqomhkbwyhfjbsf.supabase.co/storage/v1/object/public/product-images/site-content/hero_product_image-1780844788828-mobile.webp"
-          />
-        </div>
-      </section>
+      {/* ============ HERO (to'plamlar bento) ============ */}
+      <HeroBento sets={sets as any} loading={setsLoading} language={language} />
+
 
       {/* ============ PROMO TILES (DB-driven, single-row carousel) ============ */}
       <section ref={sec1.ref} className="container mx-auto px-4 lg:px-8 mt-8 lg:mt-12">
