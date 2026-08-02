@@ -568,6 +568,11 @@ export default function Index() {
 
       </section>
 
+      {/* ============ CHEGIRMA BANNERI ============ */}
+      <DiscountBanner products={featuredProducts as any} language={language} />
+
+
+
       {/* ============ SETLAR TO'PLAMI (DB-driven sets, carousel) ============ */}
       {(setsLoading || sets.length > 0) && (
         <section ref={sec3.ref} className="container mx-auto px-4 lg:px-8 mt-16 lg:mt-24">
