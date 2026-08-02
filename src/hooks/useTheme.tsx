@@ -109,16 +109,30 @@ const hasThemeBeenLoaded = (): boolean => {
 
 export const applyThemeToDocument = (theme: Theme) => {
   const root = document.documentElement;
-  
-  Object.entries(theme.colorPalette).forEach(([key, value]) => {
+  const palette = theme.colorPalette as unknown as Record<string, string | undefined>;
+
+  // Hosila (derived) tokenlar — mavzuda berilmagan bo'lsa asosiy ranglardan olinadi
+  const derived: Record<string, string> = {
+    mediaForeground: palette.mediaForeground || (theme.isDark ? palette.foreground! : palette.background!),
+    success: palette.success || palette.accent!,
+    successForeground: palette.successForeground || palette.accentForeground || palette.background!,
+    whatsapp: palette.whatsapp || palette.accent!,
+    whatsappForeground: palette.whatsappForeground || palette.accentForeground || palette.background!,
+    goldAccent: palette.goldAccent || palette.accent!,
+    sageGreen: palette.sageGreen || palette.accent!,
+  };
+
+  Object.entries({ ...derived, ...theme.colorPalette }).forEach(([key, value]) => {
     if (!value) return;
     const cssVar = key.replace(/([A-Z])/g, '-$1').toLowerCase();
     root.style.setProperty(`--${cssVar}`, value);
   });
 
-  root.style.setProperty('--font-sans', 'Manrope, system-ui, sans-serif');
-  root.style.setProperty('--font-serif', 'Manrope, system-ui, sans-serif');
-  root.style.setProperty('--font-heading', 'Manrope, system-ui, sans-serif');
+  const fallback = 'system-ui, sans-serif';
+  root.style.setProperty('--font-sans', theme.typography?.fontSans || `Manrope, ${fallback}`);
+  root.style.setProperty('--font-serif', theme.typography?.fontSerif || theme.typography?.fontSans || `Manrope, ${fallback}`);
+  root.style.setProperty('--font-heading', theme.typography?.fontHeading || theme.typography?.fontSans || `Manrope, ${fallback}`);
+
 
   root.style.setProperty('--radius', theme.componentStyles.borderRadius);
   root.style.setProperty('--button-radius', theme.componentStyles.buttonRadius);

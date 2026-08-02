@@ -12,13 +12,15 @@ export const PROMO_ICONS: Record<string, LucideIcon> = {
 
 export const PROMO_ICON_NAMES = Object.keys(PROMO_ICONS);
 
+// Barcha fonlar mavzu tokenlaridan olinadi — mavzu o'zgarsa kartochkalar ham o'zgaradi.
 export const BG_PRESETS: { key: string; bg: string; text: string }[] = [
-  { key: 'colorMintGreen', bg: 'bg-[#D4EDE0]', text: 'text-foreground' },
-  { key: 'colorCreamBeige', bg: 'bg-[#F0E0CC]', text: 'text-foreground' },
-  { key: 'colorPink', bg: 'bg-[#F5D5D0]', text: 'text-foreground' },
-  { key: 'colorDarkGreen', bg: 'bg-[#1F3A2E]', text: 'text-white' },
-  { key: 'colorLightBeige', bg: 'bg-[#E8D4B8]', text: 'text-foreground' },
-  { key: 'colorBlue', bg: 'bg-[#D0E0F0]', text: 'text-foreground' },
-  { key: 'colorLavender', bg: 'bg-[#E0D5F0]', text: 'text-foreground' },
-  { key: 'colorDarkGray', bg: 'bg-[#2D2D2D]', text: 'text-white' },
+  { key: 'colorMintGreen', bg: 'bg-accent/15', text: 'text-foreground' },
+  { key: 'colorCreamBeige', bg: 'bg-secondary', text: 'text-secondary-foreground' },
+  { key: 'colorPink', bg: 'bg-destructive/15', text: 'text-foreground' },
+  { key: 'colorDarkGreen', bg: 'bg-primary', text: 'text-primary-foreground' },
+  { key: 'colorLightBeige', bg: 'bg-warm-beige', text: 'text-foreground' },
+  { key: 'colorBlue', bg: 'bg-primary/10', text: 'text-foreground' },
+  { key: 'colorLavender', bg: 'bg-accent/25', text: 'text-foreground' },
+  { key: 'colorDarkGray', bg: 'bg-foreground', text: 'text-background' },
 ];
+

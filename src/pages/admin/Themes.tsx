@@ -338,20 +338,22 @@ const Themes = () => {
       warmBeige: formData.secondaryColor,
       warmBrown: formData.primaryColor,
       darkWood: formData.foregroundColor,
-      goldAccent: '45 93% 47%',
-      sageGreen: '142 76% 36%',
-      mediaForeground: '0 0% 100%',
-      success: '142 71% 45%',
-      successForeground: '0 0% 100%',
-      whatsapp: '142 70% 42%',
-      whatsappForeground: '0 0% 100%',
+      // Hosila tokenlar — mavzu ranglaridan kelib chiqadi
+      goldAccent: formData.accentColor,
+      sageGreen: formData.accentColor,
+      mediaForeground: formData.isDark ? formData.foregroundColor : formData.backgroundColor,
+      success: formData.accentColor,
+      successForeground: formData.backgroundColor,
+      whatsapp: formData.accentColor,
+      whatsappForeground: formData.backgroundColor,
     };
 
     const typography: ThemeTypography = {
       fontSans: formData.fontFamily,
-      fontSerif: "'Playfair Display', Georgia, serif",
+      fontSerif: formData.fontFamily,
       fontHeading: formData.fontFamily,
     };
+
 
     const componentStyles: ThemeComponentStyles = {
       borderRadius: formData.borderRadius,

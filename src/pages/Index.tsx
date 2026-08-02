@@ -520,7 +520,7 @@ export default function Index() {
                     className="group relative block aspect-[4/5] bg-card rounded-[2rem] overflow-hidden shadow-soft hover:shadow-soft-lg transition-all duration-500 ease-luxe hover:-translate-y-1"
                   >
                     <div className="absolute top-6 left-0 right-0 z-10 text-center">
-                      <h3 className="font-sans font-medium text-base lg:text-lg text-white px-4 drop-shadow-md">
+                      <h3 className="font-sans font-medium text-base lg:text-lg text-media-foreground px-4 drop-shadow-md">
                         {name}
                       </h3>
                     </div>

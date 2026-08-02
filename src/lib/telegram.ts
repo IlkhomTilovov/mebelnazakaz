@@ -58,6 +58,24 @@ export const isTelegramWebApp = (): boolean => {
   return !!(w && w.initData && w.initData.length > 0);
 };
 
+// Mavzu tokenidagi "H S% L%" qiymatini Telegram uchun hex rangga aylantiradi
+const tokenToHex = (token: string, fallback: string): string => {
+  try {
+    const raw = getComputedStyle(document.documentElement).getPropertyValue(token).trim();
+    const [h, s, l] = raw.replace(/%/g, '').split(/\s+/).map(Number);
+    if ([h, s, l].some((n) => Number.isNaN(n))) return fallback;
+    const a = (s / 100) * Math.min(l / 100, 1 - l / 100);
+    const f = (n: number) => {
+      const k = (n + h / 30) % 12;
+      const v = l / 100 - a * Math.max(-1, Math.min(k - 3, Math.min(9 - k, 1)));
+      return Math.round(255 * v).toString(16).padStart(2, '0');
+    };
+    return `#${f(0)}${f(8)}${f(4)}`;
+  } catch {
+    return fallback;
+  }
+};
+
 export const initTelegram = () => {
   const w = tg();
   if (!w) return;
@@ -65,13 +83,14 @@ export const initTelegram = () => {
     w.ready();
     w.expand();
     w.disableVerticalSwipes?.();
-    // Sync theme to our dark/light brand
-    w.setHeaderColor?.('#1F3A2E');
-    w.setBackgroundColor?.('#F5F3EE');
+    // Telegram chrome ranglarini faol mavzudan olamiz
+    w.setHeaderColor?.(tokenToHex('--primary', '#1F3A2E'));
+    w.setBackgroundColor?.(tokenToHex('--background', '#F5F3EE'));
   } catch {
     // no-op
   }
 };
+
 
 export const haptic = {
   light: () => tg()?.HapticFeedback?.impactOccurred('light'),
