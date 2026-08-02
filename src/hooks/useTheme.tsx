@@ -109,7 +109,7 @@ const hasThemeBeenLoaded = (): boolean => {
 
 export const applyThemeToDocument = (theme: Theme) => {
   const root = document.documentElement;
-  const palette = theme.colorPalette as Record<string, string | undefined>;
+  const palette = theme.colorPalette as unknown as Record<string, string | undefined>;
 
   // Hosila (derived) tokenlar — mavzuda berilmagan bo'lsa asosiy ranglardan olinadi
   const derived: Record<string, string> = {
