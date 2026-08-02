@@ -233,8 +233,8 @@ export function Header() {
           />
           {/* Drawer */}
           <aside
-            className={`fixed top-0 left-0 h-full w-[86%] max-w-[360px] bg-background z-[90] lg:hidden shadow-2xl flex flex-col transition-transform duration-300 ease-luxe ${
-              isOpen ? 'translate-x-0' : '-translate-x-full'
+            className={`fixed top-3 bottom-3 left-3 w-[84%] max-w-[340px] bg-background rounded-3xl border border-border/60 overflow-hidden z-[90] lg:hidden shadow-soft-xl flex flex-col transition-transform duration-300 ease-luxe ${
+              isOpen ? 'translate-x-0' : '-translate-x-[110%]'
             }`}
             aria-hidden={!isOpen}
           >
