@@ -26,7 +26,7 @@ interface ProductCardProps {
   compact?: boolean;
 }
 
-export function ProductCard({ product, eager = false, imageAspect = 'aspect-[3/2]', imageFit = 'cover', compact = false }: ProductCardProps) {
+export function ProductCard({ product, eager = false, imageAspect = 'aspect-square', imageFit = 'cover', compact = false }: ProductCardProps) {
   const { language, t } = useLanguage();
   const { addItem, isInCart } = useCart();
   const inCart = isInCart(product.id);
