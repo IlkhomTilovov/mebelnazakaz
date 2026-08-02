@@ -96,7 +96,7 @@ export function HeroBento({
           ) : (
             <div className="hidden lg:block" />
           )}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-6">
+          <div className={`grid gap-4 lg:gap-6 ${small.length > 1 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'}`}>
             {small.map((s, i) => (
               <SetTile key={s.id} set={s} language={language} tint={TINTS[i + 1]} />
             ))}
