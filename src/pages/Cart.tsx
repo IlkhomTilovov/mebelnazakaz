@@ -13,23 +13,8 @@ export default function Cart() {
 
   const formatPrice = (price: number) => price.toLocaleString('uz-UZ');
 
-  const generateWhatsAppMessage = () => {
-    let message = language === 'uz' 
-      ? "Assalomu alaykum! Men quyidagi mahsulotlarni buyurtma qilmoqchiman:\n\n"
-      : "Здравствуйте! Хочу заказать следующие товары:\n\n";
 
-    items.forEach((item, i) => {
-      const name = language === 'uz' ? item.product.name_uz : item.product.name_ru;
-      message += `${i + 1}. ${name}\n`;
-      message += `   ${t.cart.quantity}: ${item.quantity}\n`;
-      if (item.selectedSize) message += `   ${t.products.sizes}: ${item.selectedSize}\n`;
-      if (item.selectedColor) message += `   ${t.products.colors}: ${item.selectedColor}\n`;
-      message += `   ${language === 'uz' ? 'Narxi' : 'Цена'}: ${formatPrice(item.product.price * item.quantity)} ${t.products.currency}\n\n`;
-    });
 
-    message += `${t.cart.total}: ${formatPrice(totalPrice)} ${t.products.currency}`;
-    return encodeURIComponent(message);
-  };
 
   if (items.length === 0) {
     return (
