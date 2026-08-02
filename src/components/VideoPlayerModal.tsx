@@ -66,7 +66,7 @@ export function VideoPlayerModal({ isOpen, onClose, videoUrl, platform }: VideoP
       {/* Close button */}
       <button
         onClick={onClose}
-        className="absolute top-4 right-4 z-50 p-3 rounded-full bg-white/10 hover:bg-white/20 text-media-foreground transition-colors"
+        className="absolute top-4 right-4 z-50 p-3 rounded-full bg-media-foreground/10 hover:bg-media-foreground/20 text-media-foreground transition-colors"
         aria-label="Yopish"
       >
         <X className="w-6 h-6" />
