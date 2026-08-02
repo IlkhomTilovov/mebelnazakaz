@@ -86,7 +86,8 @@ export function CollectionBanners({
                   <LazyImage
                     src={cat.image as string}
                     alt={name}
-                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-luxe"
+                    wrapperClassName="absolute inset-0"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-luxe"
                   />
                 </div>
               </div>
@@ -145,7 +146,8 @@ export function DiscountBanner({
               <LazyImage
                 src={image}
                 alt={language === 'uz' ? best.name_uz : best.name_ru}
-                className="absolute inset-0 w-full h-full object-cover"
+                wrapperClassName="absolute inset-0"
+                className="w-full h-full object-cover"
               />
             )}
           </div>
@@ -205,7 +207,8 @@ export function InspirationSection({
                 <LazyImage
                   src={s.image as string}
                   alt={title}
-                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-luxe"
+                    wrapperClassName="absolute inset-0"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-luxe"
                 />
               </div>
               <div className="p-5">
