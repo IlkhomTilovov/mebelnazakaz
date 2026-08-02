@@ -16,7 +16,7 @@ import { getPageSeo } from '@/lib/pageSeo';
 
 import serviceKitchen from '@/assets/service-kitchen.jpg';
 
-const HOME_PROMO_ICONS: Record<string, LucideIcon> = { Crown, Percent, Sparkles, Star, Tag };
+const HOME_PROMO_ICONS: Record<string, LucideIcon> = PROMO_ICONS;
 
 function useInView(threshold = 0.15) {
   const ref = useRef<HTMLDivElement>(null);
