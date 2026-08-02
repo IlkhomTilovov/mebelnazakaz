@@ -629,8 +629,7 @@ export default function Index() {
       {/* ============ ILHOM (to'plamlar) ============ */}
       <InspirationSection sets={sets} loading={!shouldLoadBelowFoldData || setsLoading} language={language} />
 
-      {/* ============ AFZALLIKLAR ============ */}
-      <FeatureStrip language={language} />
+
 
 
     </div>
