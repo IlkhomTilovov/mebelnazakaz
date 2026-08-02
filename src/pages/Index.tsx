@@ -415,35 +415,11 @@ export default function Index() {
       <HeroBento sets={sets as any} loading={setsLoading} language={language} />
 
 
-      {/* ============ PROMO TILES (DB-driven, single-row carousel) ============ */}
-      <section ref={sec1.ref} className="container mx-auto px-4 lg:px-8 mt-8 lg:mt-12">
-        <div className="overflow-x-auto overflow-y-visible scrollbar-hide -mx-4 lg:mx-0 py-2 min-h-[118px] sm:min-h-[142px] md:min-h-[130px] lg:min-h-[190px]">
-          <div className="flex gap-3 lg:gap-4 px-4 lg:px-0 snap-x snap-mandatory">
-            {dbPromoTiles.map((tile, i) => {
-              const Icon = HOME_PROMO_ICONS[tile.icon] || Sparkles;
-              const title = language === 'uz' ? tile.title_uz : tile.title_ru;
-              return (
-                <Link
-                  key={tile.id}
-                  to={`/catalog?promo=${tile.id}`}
-                  className={`group relative shrink-0 snap-start w-[32%] sm:w-[24%] md:w-[18%] lg:w-[14%] aspect-square rounded-2xl lg:rounded-[1.75rem] overflow-hidden shadow-soft hover:shadow-soft-lg transition-all duration-500 ease-luxe hover:-translate-y-1 ${tile.bg_class}`}
-                  style={{ transitionDelay: `${i * 60}ms` }}
-                >
-                  <div className="absolute inset-0 p-3 lg:p-5 flex flex-col justify-between">
-                    <h3 className={`font-sans font-semibold text-xs lg:text-base leading-tight ${tile.text_class}`}>
-                      {title}
-                    </h3>
-                    <Icon
-                      className={`w-9 h-9 lg:w-20 lg:h-20 self-end ${tile.text_class} opacity-90 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-500`}
-                      strokeWidth={1.5}
-                    />
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      {/* ============ PROMO TILES (DB-driven karusel) ============ */}
+      <div ref={sec1.ref}>
+        <PromoCarousel tiles={dbPromoTiles} language={language} />
+      </div>
+
 
       {/* ============ KOLLEKSIYA BANNERLARI ============ */}
       <CollectionBanners
