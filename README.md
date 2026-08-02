@@ -1,73 +1,98 @@
-# Welcome to your Lovable project
+# Elmurod aka
 
-## Project info
+Create a FULL PROFESSIONAL furniture website for a furniture manufacturing and sales business.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+PROJECT TYPE:
+- Full-featured commercial website (not a demo)
+- Modern, clean, premium UI
+- Mobile-first, responsive on all devices
+- Focus on product catalog and lead generation
 
-## How can I edit this code?
+DESIGN STYLE:
+- Minimalist, modern, premium
+- Soft neutral colors (light gray, beige, dark wood)
+- Rounded cards, soft shadows
+- High-quality furniture lifestyle images
+- Large hero banners and clear typography
 
-There are several ways of editing your application.
+STRUCTURE & PAGES:
+1. Home page
+2. Product Catalog page
+3. Product Details page
+4. About Us page
+5. Contact page
+6. FAQ page
+7. Admin-ready structure
 
-**Use Lovable**
+HOME PAGE SECTIONS:
+- Hero section with large furniture image, headline, subheadline and CTA button "View Catalog"
+- Benefits section with icons (Custom order, Fast delivery, Warranty, Quality materials, Free consultation)
+- Featured Products section (grid cards with image, name, price, rating)
+- Category banners (Kitchen, Bedroom, Living Room, Office furniture)
+- Promotion / Special Offers banner
+- Customer reviews section
+- Footer with contact info, social links and WhatsApp button
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+PRODUCT CATALOG:
+- Grid layout
+- Filters: category, price range, material, room type
+- Search bar
+- Pagination or infinite scroll
 
-Changes made via Lovable will be committed automatically to this repo.
+PRODUCT DETAILS PAGE:
+- Image gallery (multiple images)
+- Product name, price
+- Short description + full description
+- Material, size, color options
+- CTA buttons: "Order via WhatsApp" and "Request consultation"
 
-**Use your preferred IDE**
+ADMIN & CONTENT:
+- Admin-friendly editable content
+- Dynamic product data
+- Easy product add/edit/delete
+- Multi-language ready (UZ / RU)
+- SEO optimized structure
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+INTEGRATIONS:
+- WhatsApp floating button
+- Telegram contact link
+- Contact form with validation
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+PERFORMANCE & TECH:
+- Fast loading
+- SEO friendly
+- Clean semantic HTML structure
+- Ready for backend integration later (Supabase compatible)
 
-Follow these steps:
+LANGUAGE:
+- Default language: Uzbek
+- Second language: Russian
+- Text placeholders in both languages
+
+FINAL GOAL:
+- Professional furniture website that looks like a real commercial brand
+- Ready to be used for sales, not just a template
+rasmdaka dizayn korinishda chiqishi kerak
+
+This project was built with [Lovable](https://lovable.dev).
+
+**Live app**: https://mebelnazakaz.lovable.app
+
+## Build with Lovable
+
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/17994767-1679-48ae-9104-2b896b4f103c).
+
+- **Ship faster**: describe what you want to build and Lovable handles the code.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+
+## Development
+
+Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
+git clone <this-repository-url>
+cd <repository-name>
 npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
 npm run dev
 ```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
