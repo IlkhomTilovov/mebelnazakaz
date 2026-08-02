@@ -13,6 +13,7 @@ import { HeroCarousel } from '@/components/HeroCarousel';
 import { useState, useRef, useEffect } from 'react';
 import { getPageSeo } from '@/lib/pageSeo';
 import { PROMO_ICONS } from '@/lib/promoIcons';
+import { CollectionBanners, DiscountBanner, InspirationSection, FeatureStrip } from '@/components/home/HomeSections';
 
 
 import serviceKitchen from '@/assets/service-kitchen.jpg';
@@ -450,6 +451,15 @@ export default function Index() {
         </div>
       </section>
 
+      {/* ============ KOLLEKSIYA BANNERLARI ============ */}
+      <CollectionBanners
+        categories={cats as any}
+        loading={!categoriesLoaded}
+        language={language}
+      />
+
+
+
 
       <section ref={sec2.ref} className="container mx-auto px-4 lg:px-8 mt-16 lg:mt-24">
         <div className="flex items-end justify-between mb-8">
@@ -567,6 +577,11 @@ export default function Index() {
 
       </section>
 
+      {/* ============ CHEGIRMA BANNERI ============ */}
+      <DiscountBanner products={featuredProducts as any} language={language} />
+
+
+
       {/* ============ SETLAR TO'PLAMI (DB-driven sets, carousel) ============ */}
       {(setsLoading || sets.length > 0) && (
         <section ref={sec3.ref} className="container mx-auto px-4 lg:px-8 mt-16 lg:mt-24">
@@ -610,6 +625,13 @@ export default function Index() {
           </div>
         </section>
       )}
+
+      {/* ============ ILHOM (to'plamlar) ============ */}
+      <InspirationSection sets={sets} loading={!shouldLoadBelowFoldData || setsLoading} language={language} />
+
+      {/* ============ AFZALLIKLAR ============ */}
+      <FeatureStrip language={language} />
+
 
     </div>
   );
