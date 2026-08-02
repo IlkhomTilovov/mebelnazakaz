@@ -340,6 +340,11 @@ const Themes = () => {
       darkWood: formData.foregroundColor,
       goldAccent: '45 93% 47%',
       sageGreen: '142 76% 36%',
+      mediaForeground: '0 0% 100%',
+      success: '142 71% 45%',
+      successForeground: '0 0% 100%',
+      whatsapp: '142 70% 42%',
+      whatsappForeground: '0 0% 100%',
     };
 
     const typography: ThemeTypography = {
