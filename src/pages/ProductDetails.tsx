@@ -301,7 +301,7 @@ export default function ProductDetails() {
           <div>
             <div className="flex items-center gap-2 mb-2">
               {product.in_stock ? (
-                <span className="text-sm text-green-600 font-medium">{t.products.inStock}</span>
+                <span className="text-sm text-success font-medium">{t.products.inStock}</span>
               ) : (
                 <span className="text-sm text-destructive font-medium">{t.products.outOfStock}</span>
               )}
