@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Trash2, Plus, Minus, ShoppingBag, MessageCircle, Send } from 'lucide-react';
+import { Trash2, Plus, Minus, ShoppingBag, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useCart } from '@/hooks/useCart';
 import { useLanguage } from '@/hooks/useLanguage';
@@ -13,23 +13,8 @@ export default function Cart() {
 
   const formatPrice = (price: number) => price.toLocaleString('uz-UZ');
 
-  const generateWhatsAppMessage = () => {
-    let message = language === 'uz' 
-      ? "Assalomu alaykum! Men quyidagi mahsulotlarni buyurtma qilmoqchiman:\n\n"
-      : "Здравствуйте! Хочу заказать следующие товары:\n\n";
 
-    items.forEach((item, i) => {
-      const name = language === 'uz' ? item.product.name_uz : item.product.name_ru;
-      message += `${i + 1}. ${name}\n`;
-      message += `   ${t.cart.quantity}: ${item.quantity}\n`;
-      if (item.selectedSize) message += `   ${t.products.sizes}: ${item.selectedSize}\n`;
-      if (item.selectedColor) message += `   ${t.products.colors}: ${item.selectedColor}\n`;
-      message += `   ${language === 'uz' ? 'Narxi' : 'Цена'}: ${formatPrice(item.product.price * item.quantity)} ${t.products.currency}\n\n`;
-    });
 
-    message += `${t.cart.total}: ${formatPrice(totalPrice)} ${t.products.currency}`;
-    return encodeURIComponent(message);
-  };
 
   if (items.length === 0) {
     return (
@@ -144,16 +129,7 @@ export default function Cart() {
                   <Send className="w-4 h-4 md:w-5 md:h-5" /> {language === 'uz' ? 'Buyurtma berish' : 'Оформить заказ'}
                 </Button>
 
-                <Button
-                  asChild
-                  size="lg"
-                  variant="outline"
-                  className="w-full gap-2 rounded-lg md:rounded-full bg-whatsapp hover:bg-whatsapp/90 text-whatsapp-foreground border-0 h-11 md:h-12"
-                >
-                  <a href={`https://wa.me/998901234567?text=${generateWhatsAppMessage()}`} target="_blank" rel="noopener noreferrer">
-                    <MessageCircle className="w-4 h-4 md:w-5 md:h-5" /> {t.cart.sendWhatsApp}
-                  </a>
-                </Button>
+
 
                 <Button asChild variant="outline" className="w-full rounded-lg md:rounded-full h-10 md:h-11">
                   <Link to="/catalog">{t.cart.continueShopping}</Link>
