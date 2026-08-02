@@ -451,6 +451,15 @@ export default function Index() {
         </div>
       </section>
 
+      {/* ============ KOLLEKSIYA BANNERLARI ============ */}
+      <CollectionBanners
+        categories={cats as any}
+        loading={!categoriesLoaded}
+        language={language}
+      />
+
+
+
 
       <section ref={sec2.ref} className="container mx-auto px-4 lg:px-8 mt-16 lg:mt-24">
         <div className="flex items-end justify-between mb-8">
