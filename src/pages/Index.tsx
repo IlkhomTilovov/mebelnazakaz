@@ -9,7 +9,7 @@ import { useLanguage } from '@/hooks/useLanguage';
 import { useSEO } from '@/hooks/useSEO';
 import { EditableText } from '@/components/EditableText';
 import { EditableImage } from '@/components/EditableImage';
-import { HeroCarousel } from '@/components/HeroCarousel';
+import { HeroBento } from '@/components/home/HeroBento';
 import { useState, useRef, useEffect } from 'react';
 import { getPageSeo } from '@/lib/pageSeo';
 import { PROMO_ICONS } from '@/lib/promoIcons';
