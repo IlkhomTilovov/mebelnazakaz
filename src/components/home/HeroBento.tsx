@@ -12,6 +12,13 @@ interface SetLike {
   href?: string | null;
 }
 
+/** Har bir to'plam faqat o'z mahsulotlarini ko'rsatishi uchun ?set= havolasi ustuvor. */
+function setHref(set: SetLike) {
+  const href = set.href?.trim();
+  if (href && href.includes('set=')) return href;
+  return `/catalog?set=${set.id}`;
+}
+
 const TINTS = ['bg-secondary', 'bg-muted', 'bg-accent/15'];
 
 /**
@@ -48,7 +55,7 @@ export function HeroBento({
 
   const [main, ...rest] = sets;
   const mainTitle = language === 'uz' ? main.title_uz : main.title_ru;
-  const mainHref = main.href || `/catalog?set=${main.id}`;
+  const mainHref = setHref(main);
   const wide = rest[0];
   const small = rest.slice(1, 3);
 
@@ -121,7 +128,7 @@ function SetTile({
   const title = language === 'uz' ? set.title_uz : set.title_ru;
   return (
     <Link
-      to={set.href || `/catalog?set=${set.id}`}
+      to={setHref(set)}
       className={`group relative overflow-hidden rounded-[2rem] ${tint} min-h-[170px] lg:min-h-0 shadow-soft hover:shadow-soft-lg transition-all duration-500 ease-luxe`}
     >
       {set.image && (
