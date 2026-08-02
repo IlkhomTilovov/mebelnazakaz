@@ -144,16 +144,7 @@ export default function Cart() {
                   <Send className="w-4 h-4 md:w-5 md:h-5" /> {language === 'uz' ? 'Buyurtma berish' : 'Оформить заказ'}
                 </Button>
 
-                <Button
-                  asChild
-                  size="lg"
-                  variant="outline"
-                  className="w-full gap-2 rounded-lg md:rounded-full bg-whatsapp hover:bg-whatsapp/90 text-whatsapp-foreground border-0 h-11 md:h-12"
-                >
-                  <a href={`https://wa.me/998901234567?text=${generateWhatsAppMessage()}`} target="_blank" rel="noopener noreferrer">
-                    <MessageCircle className="w-4 h-4 md:w-5 md:h-5" /> {t.cart.sendWhatsApp}
-                  </a>
-                </Button>
+
 
                 <Button asChild variant="outline" className="w-full rounded-lg md:rounded-full h-10 md:h-11">
                   <Link to="/catalog">{t.cart.continueShopping}</Link>
