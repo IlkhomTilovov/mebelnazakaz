@@ -158,7 +158,7 @@ export function DiscountBanner({
     <section className="container mx-auto px-4 lg:px-8 mt-16 lg:mt-24">
       <div className="relative overflow-hidden rounded-[2rem] bg-secondary">
         <div className="grid grid-cols-1 md:grid-cols-2 items-center">
-          <div className="p-8 lg:p-14">
+          <div className="order-2 md:order-1 p-8 lg:p-14">
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground/80">
               {language === 'uz' ? 'Cheklangan taklif' : 'Ограниченное предложение'}
             </span>
@@ -176,7 +176,8 @@ export function DiscountBanner({
               </Link>
             </Button>
           </div>
-          <div className="relative aspect-[16/10] md:aspect-auto md:h-full md:min-h-[320px]">
+          <div className="order-1 md:order-2 relative aspect-[16/10] md:aspect-auto md:h-full md:min-h-[320px]">
+
             {image && (
               <LazyImage
                 src={image}
