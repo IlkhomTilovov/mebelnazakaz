@@ -52,38 +52,46 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Core Web Vitals: preconnect to backend & CDN origins -->
-    <link rel="preconnect" href="https://ueikzlqomhkbwyhfjbsf.supabase.co" crossorigin />
-    <link rel="dns-prefetch" href="https://ueikzlqomhkbwyhfjbsf.supabase.co" />
-    <link rel="preconnect" href="https://storage.googleapis.com" crossorigin />
+    <link rel="preconnect" href="https://ekbszqkepthtmsxixbvt.supabase.co" crossorigin />
+    <link rel="dns-prefetch" href="https://ekbszqkepthtmsxixbvt.supabase.co" />
     <link rel="dns-prefetch" href="https://storage.googleapis.com" />
     <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+    <link rel="dns-prefetch" href="https://www.google-analytics.com" />
     <link rel="dns-prefetch" href="https://www.clarity.ms" />
 
-    <!-- Manrope variable font — used above-the-fold -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <!-- Manrope variable font — non-blocking (print-media swap trick) -->
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" />
+    </noscript>
 
-    <!-- Preload LCP hero image — prefer the cached first active slide from a previous
-         visit; fall back to the static hero_product_image on first-ever visit. -->
+    <!-- Preload LCP image: first cached hero/collection image from a previous visit -->
     <script>
       (function () {
         try {
-          var desktopUrl = null;
-          var mobileUrl = null;
-          var raw = localStorage.getItem('hero-slides-active-v1');
-          if (raw) {
-            var slides = JSON.parse(raw);
-            if (Array.isArray(slides) && slides.length > 0) {
-              var first = slides[0];
-              desktopUrl = first && first.image ? first.image : null;
-              mobileUrl = first && first.mobile_image ? first.mobile_image : (desktopUrl || null);
+          function firstImage(key, fields) {
+            var raw = localStorage.getItem(key);
+            if (!raw) return null;
+            var list = JSON.parse(raw);
+            if (!Array.isArray(list) || list.length === 0) return null;
+            for (var i = 0; i < fields.length; i++) {
+              var v = list[0] && list[0][fields[i]];
+              if (v) return v;
             }
+            return null;
           }
-          if (!desktopUrl) {
-            desktopUrl = 'https://ueikzlqomhkbwyhfjbsf.supabase.co/storage/v1/object/public/product-images/site-content/hero_product_image-1780844788828.webp';
-            mobileUrl = 'https://ueikzlqomhkbwyhfjbsf.supabase.co/storage/v1/object/public/product-images/site-content/hero_product_image-1780844788828-mobile.webp';
-          }
+          var desktopUrl =
+            firstImage('hero-slides-active-v1', ['image']) ||
+            firstImage('sets-active-v1', ['image']);
+          var mobileUrl =
+            firstImage('hero-slides-active-v1', ['mobile_image', 'image']) || desktopUrl;
+          if (!desktopUrl) return;
           function preload(href, media) {
             var l = document.createElement('link');
             l.rel = 'preload';
@@ -99,6 +107,7 @@
         } catch (e) {}
       })();
     </script>
+
     <script>
       (function () {
         try {
