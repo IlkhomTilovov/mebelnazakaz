@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from "react";
+import { lazyWithRetry } from "@/lib/lazyWithRetry";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -24,42 +25,42 @@ import { ScrollToTop } from "@/components/ScrollToTop";
 import Index from "./pages/Index";
 
 // Lazy: all other public routes
-const Catalog = lazy(() => import("./pages/Catalog"));
-const ProductDetails = lazy(() => import("./pages/ProductDetails"));
-const About = lazy(() => import("./pages/About"));
-const Contact = lazy(() => import("./pages/Contact"));
-const FAQ = lazy(() => import("./pages/FAQ"));
-const Cart = lazy(() => import("./pages/Cart"));
-const Checkout = lazy(() => import("./pages/Checkout"));
-const ThankYou = lazy(() => import("./pages/ThankYou"));
-const NotFound = lazy(() => import("./pages/NotFound"));
+const Catalog = lazyWithRetry(() => import("./pages/Catalog"));
+const ProductDetails = lazyWithRetry(() => import("./pages/ProductDetails"));
+const About = lazyWithRetry(() => import("./pages/About"));
+const Contact = lazyWithRetry(() => import("./pages/Contact"));
+const FAQ = lazyWithRetry(() => import("./pages/FAQ"));
+const Cart = lazyWithRetry(() => import("./pages/Cart"));
+const Checkout = lazyWithRetry(() => import("./pages/Checkout"));
+const ThankYou = lazyWithRetry(() => import("./pages/ThankYou"));
+const NotFound = lazyWithRetry(() => import("./pages/NotFound"));
 
 // Below-the-fold/admin-only UI is split out of the mobile homepage bundle.
-const Footer = lazy(() => import("@/components/layout/Footer").then((m) => ({ default: m.Footer })));
-const EditModeToggle = lazy(() => import("@/components/EditModeToggle").then((m) => ({ default: m.EditModeToggle })));
-const EditorPanel = lazy(() => import("@/components/editor/EditorPanel").then((m) => ({ default: m.EditorPanel })));
-const ProtectedRoute = lazy(() => import("@/components/admin/ProtectedRoute").then((m) => ({ default: m.ProtectedRoute })));
+const Footer = lazyWithRetry(() => import("@/components/layout/Footer").then((m) => ({ default: m.Footer })));
+const EditModeToggle = lazyWithRetry(() => import("@/components/EditModeToggle").then((m) => ({ default: m.EditModeToggle })));
+const EditorPanel = lazyWithRetry(() => import("@/components/editor/EditorPanel").then((m) => ({ default: m.EditorPanel })));
+const ProtectedRoute = lazyWithRetry(() => import("@/components/admin/ProtectedRoute").then((m) => ({ default: m.ProtectedRoute })));
 
 // Lazy: admin pages (only loaded for admins)
-const AdminLayout = lazy(() => import("./pages/admin/AdminLayout"));
-const AdminAuth = lazy(() => import("./pages/admin/Auth"));
-const Dashboard = lazy(() => import("./pages/admin/Dashboard"));
-const Orders = lazy(() => import("./pages/admin/Orders"));
-const Categories = lazy(() => import("./pages/admin/Categories"));
-const Sections = lazy(() => import("./pages/admin/Sections"));
-const ProductsNew = lazy(() => import("./pages/admin/ProductsNew"));
-const Customers = lazy(() => import("./pages/admin/Customers"));
-const SiteContent = lazy(() => import("./pages/admin/SiteContent"));
-const Messages = lazy(() => import("./pages/admin/Messages"));
-const Admins = lazy(() => import("./pages/admin/Admins"));
-const Settings = lazy(() => import("./pages/admin/Settings"));
-const SystemSettings = lazy(() => import("./pages/admin/SystemSettings"));
-const Themes = lazy(() => import("./pages/admin/Themes"));
-const CheckoutFormSettings = lazy(() => import("./pages/admin/CheckoutFormSettings"));
-const PromoTilesAdmin = lazy(() => import("./pages/admin/PromoTiles"));
-const SetsAdmin = lazy(() => import("./pages/admin/Sets"));
-const BranchesAdmin = lazy(() => import("./pages/admin/Branches"));
-const HeroSlidesAdmin = lazy(() => import("./pages/admin/HeroSlides"));
+const AdminLayout = lazyWithRetry(() => import("./pages/admin/AdminLayout"));
+const AdminAuth = lazyWithRetry(() => import("./pages/admin/Auth"));
+const Dashboard = lazyWithRetry(() => import("./pages/admin/Dashboard"));
+const Orders = lazyWithRetry(() => import("./pages/admin/Orders"));
+const Categories = lazyWithRetry(() => import("./pages/admin/Categories"));
+const Sections = lazyWithRetry(() => import("./pages/admin/Sections"));
+const ProductsNew = lazyWithRetry(() => import("./pages/admin/ProductsNew"));
+const Customers = lazyWithRetry(() => import("./pages/admin/Customers"));
+const SiteContent = lazyWithRetry(() => import("./pages/admin/SiteContent"));
+const Messages = lazyWithRetry(() => import("./pages/admin/Messages"));
+const Admins = lazyWithRetry(() => import("./pages/admin/Admins"));
+const Settings = lazyWithRetry(() => import("./pages/admin/Settings"));
+const SystemSettings = lazyWithRetry(() => import("./pages/admin/SystemSettings"));
+const Themes = lazyWithRetry(() => import("./pages/admin/Themes"));
+const CheckoutFormSettings = lazyWithRetry(() => import("./pages/admin/CheckoutFormSettings"));
+const PromoTilesAdmin = lazyWithRetry(() => import("./pages/admin/PromoTiles"));
+const SetsAdmin = lazyWithRetry(() => import("./pages/admin/Sets"));
+const BranchesAdmin = lazyWithRetry(() => import("./pages/admin/Branches"));
+const HeroSlidesAdmin = lazyWithRetry(() => import("./pages/admin/HeroSlides"));
 
 
 const queryClient = new QueryClient({
