@@ -11,6 +11,7 @@ interface CategoryLike {
   name_uz: string;
   name_ru: string;
   image?: string | null;
+  show_in_banner?: boolean | null;
 }
 
 interface SetLike {
@@ -51,7 +52,10 @@ export function CollectionBanners({
     );
   }
 
-  const picks = categories.filter((c) => c.image).slice(0, 2);
+  // Admin panelda "Bosh sahifa bannerida ko'rsatish" yoqilgan toifalar ustuvor.
+  const withImage = categories.filter((c) => c.image);
+  const selected = withImage.filter((c) => c.show_in_banner);
+  const picks = (selected.length >= 2 ? selected : withImage).slice(0, 2);
   if (picks.length < 2) return null;
 
   return (

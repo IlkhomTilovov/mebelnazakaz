@@ -42,6 +42,7 @@ interface Category {
   icon: string;
   sort_order: number;
   is_active: boolean;
+  show_in_banner: boolean;
   parent_id: string | null;
   section_id: string | null;
   created_at: string;
@@ -73,6 +74,7 @@ interface FormData {
   image: string;
   icon: string;
   is_active: boolean;
+  show_in_banner: boolean;
   sort_order: number;
   parent_id: string;
   section_id: string;
@@ -97,6 +99,7 @@ const initialFormData: FormData = {
   image: '',
   icon: 'Package',
   is_active: true,
+  show_in_banner: false,
   sort_order: 0,
   parent_id: '',
   section_id: '',
@@ -278,6 +281,7 @@ export default function Categories() {
       image: category.image || '',
       icon: category.icon,
       is_active: category.is_active,
+      show_in_banner: category.show_in_banner ?? false,
       sort_order: category.sort_order,
       parent_id: category.parent_id || '',
       section_id: category.section_id || '',
@@ -341,6 +345,7 @@ export default function Categories() {
         image: formData.image || null,
         icon: formData.icon,
         is_active: formData.is_active,
+        show_in_banner: formData.show_in_banner,
         sort_order: formData.sort_order,
         parent_id: formData.parent_id || null,
         section_id: formData.section_id || null,
@@ -861,6 +866,23 @@ export default function Categories() {
                   />
                   <Label>{t.categories.active}</Label>
                 </div>
+              </div>
+
+              <div className="rounded-lg border border-border p-4 flex items-start justify-between gap-4">
+                <div>
+                  <Label className="text-sm font-medium">
+                    {language === 'uz' ? 'Bosh sahifa bannerida ko‘rsatish' : 'Показывать в баннере на главной'}
+                  </Label>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {language === 'uz'
+                      ? 'Bosh sahifadagi kolleksiya bannerlarida chiqadi (2 ta tanlash tavsiya etiladi, rasm majburiy).'
+                      : 'Появится в баннерах коллекций на главной (рекомендуется выбрать 2, нужна картинка).'}
+                  </p>
+                </div>
+                <Switch
+                  checked={formData.show_in_banner}
+                  onCheckedChange={(checked) => setFormData({ ...formData, show_in_banner: checked })}
+                />
               </div>
             </TabsContent>
 
