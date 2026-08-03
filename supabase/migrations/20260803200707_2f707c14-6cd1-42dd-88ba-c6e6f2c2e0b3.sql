@@ -1,0 +1,1 @@
+ALTER TABLE public.products ADD COLUMN IF NOT EXISTS show_in_discount_banner boolean NOT NULL DEFAULT false;

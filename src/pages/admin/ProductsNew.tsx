@@ -71,6 +71,7 @@ interface Product {
   is_negotiable: boolean;
   in_stock: boolean;
   is_featured: boolean;
+  show_in_discount_banner?: boolean | null;
   is_active: boolean;
   created_at: string;
   updated_at: string;
@@ -110,6 +111,7 @@ interface FormData {
   is_negotiable: boolean;
   in_stock: boolean;
   is_featured: boolean;
+  show_in_discount_banner: boolean;
   is_active: boolean;
   meta_title_uz: string;
   meta_title_ru: string;
@@ -149,6 +151,7 @@ const emptyForm: FormData = {
   is_negotiable: false,
   in_stock: true,
   is_featured: false,
+  show_in_discount_banner: false,
   is_active: true,
   meta_title_uz: '',
   meta_title_ru: '',
@@ -225,6 +228,7 @@ export default function ProductsNew() {
     negotiable: 'Договорная',
     inStock: 'В наличии',
     featured: 'Избранный',
+    discountBanner: 'Показывать в баннере скидок',
     active: 'Активный',
     shortDescUz: 'Краткое описание (UZ)',
     shortDescRu: 'Краткое описание (RU)',
@@ -301,6 +305,7 @@ export default function ProductsNew() {
     negotiable: 'Kelishiladi',
     inStock: 'Mavjud',
     featured: 'Tanlangan',
+    discountBanner: "Chegirma bannerida ko'rsatish",
     active: 'Faol',
     shortDescUz: 'Qisqa tavsif (UZ)',
     shortDescRu: 'Qisqa tavsif (RU)',
@@ -567,6 +572,7 @@ export default function ProductsNew() {
       is_negotiable: product.is_negotiable,
       in_stock: product.in_stock,
       is_featured: product.is_featured,
+      show_in_discount_banner: product.show_in_discount_banner ?? false,
       is_active: product.is_active,
       meta_title_uz: product.meta_title_uz || '',
       meta_title_ru: product.meta_title_ru || '',
@@ -722,6 +728,7 @@ export default function ProductsNew() {
       is_negotiable: formData.is_negotiable,
       in_stock: formData.in_stock,
       is_featured: formData.is_featured,
+      show_in_discount_banner: formData.show_in_discount_banner,
       is_active: formData.is_active,
       meta_title_uz: formData.meta_title_uz || null,
       meta_title_ru: formData.meta_title_ru || null,
@@ -1364,6 +1371,13 @@ export default function ProductsNew() {
                     onCheckedChange={(checked) => setFormData({ ...formData, is_featured: checked })}
                   />
                   <Label>{L.featured}</Label>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Switch
+                    checked={formData.show_in_discount_banner}
+                    onCheckedChange={(checked) => setFormData({ ...formData, show_in_discount_banner: checked })}
+                  />
+                  <Label>{L.discountBanner}</Label>
                 </div>
                 <div className="flex items-center gap-2">
                   <Switch

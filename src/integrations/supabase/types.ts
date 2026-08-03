@@ -472,6 +472,7 @@ export type Database = {
           original_price: number | null
           price: number | null
           promo_tile_ids: string[]
+          show_in_discount_banner: boolean
           show_in_hero: boolean
           sizes: string[] | null
           sizes_ru: string[]
@@ -522,6 +523,7 @@ export type Database = {
           original_price?: number | null
           price?: number | null
           promo_tile_ids?: string[]
+          show_in_discount_banner?: boolean
           show_in_hero?: boolean
           sizes?: string[] | null
           sizes_ru?: string[]
@@ -572,6 +574,7 @@ export type Database = {
           original_price?: number | null
           price?: number | null
           promo_tile_ids?: string[]
+          show_in_discount_banner?: boolean
           show_in_hero?: boolean
           sizes?: string[] | null
           sizes_ru?: string[]
