@@ -113,6 +113,27 @@ export function DiscountBanner({
   products: ProductLike[];
   language: Lang;
 }) {
+  const [picked, setPicked] = useState<ProductLike | null>(null);
+
+  // Admin panelda "Chegirma bannerida ko'rsatish" belgilangan mahsulot ustuvor.
+  useEffect(() => {
+    let alive = true;
+    supabase
+      .from('products')
+      .select('id, name_uz, name_ru, slug, price, original_price, images')
+      .eq('is_active', true)
+      .eq('show_in_discount_banner', true)
+      .order('sort_order', { ascending: true })
+      .limit(1)
+      .maybeSingle()
+      .then(({ data }) => {
+        if (alive && data) setPicked(data as ProductLike);
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
   const withDiscount = products
     .filter((p) => p.price && p.original_price && p.original_price > p.price)
     .map((p) => ({
@@ -121,8 +142,14 @@ export function DiscountBanner({
     }))
     .sort((a, b) => b.percent - a.percent);
 
-  const best = withDiscount[0];
-  if (!best) return null;
+  const source = picked ?? withDiscount[0];
+  if (!source) return null;
+  const percent =
+    source.price && source.original_price && source.original_price > source.price
+      ? Math.round(((source.original_price - source.price) / source.original_price) * 100)
+      : null;
+  const best = { ...source, percent };
+  if (best.percent === null) return null;
   const image = best.images?.[0];
 
   return (
