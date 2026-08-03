@@ -53,9 +53,11 @@ export function CollectionBanners({
   }
 
   // Admin panelda "Bosh sahifa bannerida ko'rsatish" yoqilgan toifalar ustuvor.
+  // Bitta toifa belgilangan bo'lsa ham u birinchi o'rinda chiqadi, ikkinchi joy qolganlardan to'ldiriladi.
   const withImage = categories.filter((c) => c.image);
   const selected = withImage.filter((c) => c.show_in_banner);
-  const picks = (selected.length >= 2 ? selected : withImage).slice(0, 2);
+  const others = withImage.filter((c) => !c.show_in_banner);
+  const picks = [...selected, ...others].slice(0, 2);
   if (picks.length < 2) return null;
 
   return (
