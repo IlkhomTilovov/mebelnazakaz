@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Send, Loader2 } from 'lucide-react';
+import { Send, Loader2, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -11,9 +11,11 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { Sheet, SheetContent } from '@/components/ui/sheet';
 import { useToast } from '@/hooks/use-toast';
 import { useLanguage } from '@/hooks/useLanguage';
 import { useCart } from '@/hooks/useCart';
+import { useIsMobile } from '@/hooks/use-mobile';
 import { supabase } from '@/integrations/supabase/client';
 import { z } from 'zod';
 
@@ -39,6 +41,7 @@ export function OrderForm({ open, onOpenChange }: OrderFormProps) {
   const { toast } = useToast();
   const { language } = useLanguage();
   const { items, totalPrice, clearCart } = useCart();
+  const isMobile = useIsMobile();
 
   const t = {
     uz: {
@@ -53,6 +56,9 @@ export function OrderForm({ open, onOpenChange }: OrderFormProps) {
       submit: 'Buyurtma yuborish',
       success: 'Buyurtmangiz qabul qilindi! Tez orada siz bilan bog\'lanamiz.',
       error: 'Xatolik yuz berdi. Iltimos, qaytadan urinib ko\'ring.',
+      total: 'Jami',
+      more: 'ta mahsulot',
+      safe: 'Ma\'lumotlaringiz xavfsiz saqlanadi',
     },
     ru: {
       title: 'Оформить заказ',
@@ -66,6 +72,9 @@ export function OrderForm({ open, onOpenChange }: OrderFormProps) {
       submit: 'Отправить заказ',
       success: 'Ваш заказ принят! Мы скоро свяжемся с вами.',
       error: 'Произошла ошибка. Пожалуйста, попробуйте снова.',
+      total: 'Итого',
+      more: 'товаров',
+      safe: 'Ваши данные в безопасности',
     },
   };
 
@@ -75,7 +84,6 @@ export function OrderForm({ open, onOpenChange }: OrderFormProps) {
     e.preventDefault();
     setErrors({});
 
-    // Validate form
     const result = orderSchema.safeParse(formData);
     if (!result.success) {
       const fieldErrors: Record<string, string> = {};
@@ -100,7 +108,6 @@ export function OrderForm({ open, onOpenChange }: OrderFormProps) {
     setLoading(true);
 
     try {
-      // Prepare order items (only IDs and quantities - prices validated server-side)
       const orderItems = items.map(item => ({
         product_id: item.product.id,
         quantity: item.quantity,
@@ -110,7 +117,6 @@ export function OrderForm({ open, onOpenChange }: OrderFormProps) {
         },
       }));
 
-      // Call edge function for server-side price validation
       const { data: orderResult, error: orderError } = await supabase.functions.invoke('create-order', {
         body: {
           customer_name: formData.name.trim(),
@@ -121,7 +127,7 @@ export function OrderForm({ open, onOpenChange }: OrderFormProps) {
       });
 
       if (orderError) throw orderError;
-      
+
       if (!orderResult.success) {
         throw new Error(orderResult.error || 'Buyurtma yaratishda xatolik');
       }
@@ -150,6 +156,129 @@ export function OrderForm({ open, onOpenChange }: OrderFormProps) {
     return new Intl.NumberFormat('uz-UZ').format(price) + ' so\'m';
   };
 
+  const summary = (
+    <div className="rounded-2xl border border-border bg-muted/40 p-4 space-y-2">
+      {items.slice(0, 3).map(item => (
+        <div key={item.product.id} className="flex justify-between gap-3 text-sm">
+          <span className="text-muted-foreground line-clamp-1">
+            {language === 'uz' ? item.product.name_uz : item.product.name_ru} × {item.quantity}
+          </span>
+          <span className="whitespace-nowrap tabular-nums">{formatPrice(item.product.price * item.quantity)}</span>
+        </div>
+      ))}
+      {items.length > 3 && (
+        <p className="text-xs text-muted-foreground">+{items.length - 3} {text.more}</p>
+      )}
+      <div className="border-t border-border pt-2 flex justify-between items-baseline">
+        <span className="text-sm font-medium">{text.total}</span>
+        <span className="font-serif text-lg font-bold tabular-nums">{formatPrice(totalPrice)}</span>
+      </div>
+    </div>
+  );
+
+  const fields = (
+    <div className="space-y-4">
+      <div className="space-y-1.5">
+        <Label htmlFor="name" className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+          {text.name} *
+        </Label>
+        <Input
+          id="name"
+          className="h-12 rounded-xl text-base"
+          placeholder={text.namePlaceholder}
+          value={formData.name}
+          onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
+          required
+        />
+        {errors.name && <p className="text-xs text-destructive">{errors.name}</p>}
+      </div>
+
+      <div className="space-y-1.5">
+        <Label htmlFor="phone" className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+          {text.phone} *
+        </Label>
+        <Input
+          id="phone"
+          type="tel"
+          inputMode="tel"
+          className="h-12 rounded-xl text-base"
+          placeholder={text.phonePlaceholder}
+          value={formData.phone}
+          onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
+          required
+        />
+        {errors.phone && <p className="text-xs text-destructive">{errors.phone}</p>}
+      </div>
+
+      <div className="space-y-1.5">
+        <Label htmlFor="message" className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+          {text.message}
+        </Label>
+        <Textarea
+          id="message"
+          className="rounded-xl text-base resize-none"
+          placeholder={text.messagePlaceholder}
+          value={formData.message}
+          onChange={(e) => setFormData(prev => ({ ...prev, message: e.target.value }))}
+          rows={3}
+        />
+      </div>
+    </div>
+  );
+
+  const submitButton = (
+    <Button type="submit" size="lg" className="w-full h-12 rounded-xl gap-2" disabled={loading}>
+      {loading ? (
+        <>
+          <Loader2 className="h-4 w-4 animate-spin" />
+          {language === 'uz' ? 'Yuborilmoqda...' : 'Отправка...'}
+        </>
+      ) : (
+        <>
+          <Send className="h-4 w-4" />
+          {text.submit}
+        </>
+      )}
+    </Button>
+  );
+
+  if (isMobile) {
+    return (
+      <Sheet open={open} onOpenChange={onOpenChange}>
+        <SheetContent
+          side="bottom"
+          className="p-0 rounded-t-3xl border-t max-h-[92vh] flex flex-col gap-0"
+        >
+          <form onSubmit={handleSubmit} className="flex flex-col min-h-0 flex-1">
+            {/* Grabber + header */}
+            <div className="flex-shrink-0 px-5 pt-3 pb-4 border-b border-border">
+              <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-muted-foreground/25" />
+              <h2 className="font-serif text-xl font-bold text-center">{text.title}</h2>
+              <p className="mt-1 text-xs text-muted-foreground text-center">{text.description}</p>
+            </div>
+
+            {/* Scrollable body */}
+            <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 py-4 space-y-4">
+              {summary}
+              {fields}
+              <p className="flex items-center justify-center gap-1.5 text-[11px] text-muted-foreground">
+                <ShieldCheck className="h-3.5 w-3.5" /> {text.safe}
+              </p>
+            </div>
+
+            {/* Sticky footer */}
+            <div
+              className="flex-shrink-0 border-t border-border bg-background px-5 pt-3"
+              style={{ paddingBottom: 'calc(0.75rem + env(safe-area-inset-bottom, 0px))' }}
+            >
+              {submitButton}
+            </div>
+          </form>
+        </SheetContent>
+      </Sheet>
+    );
+  }
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
@@ -159,72 +288,9 @@ export function OrderForm({ open, onOpenChange }: OrderFormProps) {
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          {/* Order Summary */}
-          <div className="bg-muted p-3 rounded-lg space-y-2">
-            {items.slice(0, 3).map(item => (
-              <div key={item.product.id} className="flex justify-between text-sm">
-                <span>{language === 'uz' ? item.product.name_uz : item.product.name_ru} x{item.quantity}</span>
-                <span>{formatPrice(item.product.price * item.quantity)}</span>
-              </div>
-            ))}
-            {items.length > 3 && (
-              <p className="text-xs text-muted-foreground">+{items.length - 3} ta mahsulot</p>
-            )}
-            <div className="border-t pt-2 flex justify-between font-medium">
-              <span>Jami:</span>
-              <span>{formatPrice(totalPrice)}</span>
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="name">{text.name} *</Label>
-            <Input
-              id="name"
-              placeholder={text.namePlaceholder}
-              value={formData.name}
-              onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
-              required
-            />
-            {errors.name && <p className="text-xs text-destructive">{errors.name}</p>}
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="phone">{text.phone} *</Label>
-            <Input
-              id="phone"
-              type="tel"
-              placeholder={text.phonePlaceholder}
-              value={formData.phone}
-              onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
-              required
-            />
-            {errors.phone && <p className="text-xs text-destructive">{errors.phone}</p>}
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="message">{text.message}</Label>
-            <Textarea
-              id="message"
-              placeholder={text.messagePlaceholder}
-              value={formData.message}
-              onChange={(e) => setFormData(prev => ({ ...prev, message: e.target.value }))}
-              rows={3}
-            />
-          </div>
-
-          <Button type="submit" className="w-full" disabled={loading}>
-            {loading ? (
-              <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                {language === 'uz' ? 'Yuborilmoqda...' : 'Отправка...'}
-              </>
-            ) : (
-              <>
-                <Send className="mr-2 h-4 w-4" />
-                {text.submit}
-              </>
-            )}
-          </Button>
+          {summary}
+          {fields}
+          {submitButton}
         </form>
       </DialogContent>
     </Dialog>
