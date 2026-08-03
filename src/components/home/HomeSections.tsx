@@ -183,7 +183,7 @@ export function InspirationSection({
   if (picks.length === 0) return null;
 
   return (
-    <section className="container mx-auto px-4 lg:px-8 mt-16 lg:mt-24">
+    <section className="container mx-auto px-4 lg:px-8 mt-16 lg:mt-24 mb-16 lg:mb-24">
       <div className="mb-8">
         <h2 className="font-serif text-4xl lg:text-5xl font-bold text-foreground tracking-tight">
           {language === 'uz' ? 'Interyer uchun ilhom' : 'Вдохновение для интерьера'}
