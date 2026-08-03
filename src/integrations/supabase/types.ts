@@ -78,6 +78,7 @@ export type Database = {
           name_uz: string
           parent_id: string | null
           section_id: string | null
+          show_in_banner: boolean
           slug: string
           sort_order: number | null
           updated_at: string
@@ -100,6 +101,7 @@ export type Database = {
           name_uz: string
           parent_id?: string | null
           section_id?: string | null
+          show_in_banner?: boolean
           slug: string
           sort_order?: number | null
           updated_at?: string
@@ -122,6 +124,7 @@ export type Database = {
           name_uz?: string
           parent_id?: string | null
           section_id?: string | null
+          show_in_banner?: boolean
           slug?: string
           sort_order?: number | null
           updated_at?: string
