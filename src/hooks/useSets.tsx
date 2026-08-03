@@ -36,6 +36,14 @@ export function useActiveSets(enabled = true) {
 
         const list = (setsData || []) as ProductSet[];
         setSets(list);
+        // LCP preload uchun keshlaymiz (index.html birinchi rasmni preload qiladi)
+        try {
+          localStorage.setItem(
+            'sets-active-v1',
+            JSON.stringify(list.slice(0, 1).map(s => ({ image: s.image })))
+          );
+        } catch {}
+
 
         const allIds = Array.from(new Set(list.flatMap(s => s.product_ids || [])));
         if (allIds.length > 0) {
