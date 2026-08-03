@@ -382,14 +382,6 @@ export function Header() {
                   <Info className="w-[18px] h-[18px] text-muted-foreground" strokeWidth={1.75} />
                   {language === 'ru' ? 'О нас' : 'Biz haqimizda'}
                 </Link>
-                <Link
-                  to="/faq"
-                  onClick={() => setIsOpen(false)}
-                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-muted text-[14px] text-foreground"
-                >
-                  <Shield className="w-[18px] h-[18px] text-muted-foreground" strokeWidth={1.75} />
-                  {language === 'ru' ? 'Гарантия' : 'Kafolat'}
-                </Link>
               </div>
 
               {/* Biz bilan bog'laning */}
