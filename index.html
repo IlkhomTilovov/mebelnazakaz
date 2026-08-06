@@ -111,7 +111,7 @@
     <script>
       (function () {
         try {
-          var raw = localStorage.getItem('site-assets-cache-v1');
+          var raw = localStorage.getItem('site-assets-cache-v2');
           if (!raw) return;
           var parsed = JSON.parse(raw);
           var url = parsed && (parsed.favicon_url || parsed.logo_url);
