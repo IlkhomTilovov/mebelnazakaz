@@ -111,6 +111,7 @@
     <script>
       (function () {
         try {
+          try { localStorage.removeItem('site-assets-cache-v1'); } catch (e) {}
           var raw = localStorage.getItem('site-assets-cache-v2');
           if (!raw) return;
           var parsed = JSON.parse(raw);
