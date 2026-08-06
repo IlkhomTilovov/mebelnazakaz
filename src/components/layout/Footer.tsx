@@ -10,6 +10,7 @@ import { supabase } from '@/integrations/supabase/client';
 export function Footer() {
   const { language } = useLanguage();
   const { settings, getAddress, getWorkingHours } = useSystemSettings();
+  const brandName = settings?.site_name || '';
   const logoUrl = settings?.logo_url;
 
   const { data: categories } = useQuery({
@@ -47,7 +48,7 @@ export function Footer() {
                   {logoUrl ? (
                     <img
                       src={logoUrl}
-                      alt="ORSI HOME"
+                      alt={brandName}
                       width={140}
                       height={48}
                       loading="lazy"
@@ -56,7 +57,7 @@ export function Footer() {
                     />
                   ) : (
                     <span className="text-xl font-serif font-bold tracking-wide text-foreground">
-                      ORSI HOME
+                      {brandName}
                     </span>
                   )}
                 </Link>
@@ -167,7 +168,7 @@ export function Footer() {
           <div className="mt-16 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-xs text-muted-foreground">
               © {new Date().getFullYear()}{' '}
-              <EditableText contentKey="footer_copyright" fallback="ORSI HOME. Barcha huquqlar himoyalangan." as="span" className="text-xs" section="footer" />
+              <EditableText contentKey="footer_copyright" fallback={`${brandName}. Barcha huquqlar himoyalangan.`} as="span" className="text-xs" section="footer" />
             </p>
           </div>
         </div>

@@ -93,6 +93,7 @@ export function Header() {
   const isActive = (path: string) => location.pathname === path;
   const contactPhone = settings?.contact_phone || '';
   const logoUrl = settings?.logo_url;
+  const brandName = settings?.site_name || '';
 
   return (
     <header
@@ -112,7 +113,7 @@ export function Header() {
             {logoUrl ? (
               <img
                 src={logoUrl}
-                alt="ORSI HOME"
+                alt={brandName}
                 width={140}
                 height={40}
                 fetchpriority="high"
@@ -121,7 +122,7 @@ export function Header() {
               />
             ) : (
               <span className="text-lg md:text-xl font-serif font-bold tracking-wide text-foreground">
-                ORSI HOME
+                {brandName}
               </span>
             )}
           </Link>
@@ -549,7 +550,7 @@ export function Header() {
                   </nav>
 
                   <div className="px-6 py-4 border-t border-border text-[11px] text-muted-foreground">
-                    ORSI HOME · {language === 'ru' ? 'Мебель' : 'Mebel'}
+                    {brandName} · {language === 'ru' ? 'Мебель' : 'Mebel'}
                   </div>
                 </aside>
 
