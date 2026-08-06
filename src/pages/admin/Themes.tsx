@@ -1242,7 +1242,7 @@ const LivePreview = ({
         className="flex items-center justify-between px-4 py-3 border-b"
         style={{ borderColor: `hsl(${formData.secondaryColor})` }}
       >
-        <div className="font-semibold text-sm tracking-wide">ORSI HOME</div>
+        <div className="font-semibold text-sm tracking-wide">LOGO</div>
         {!isMobile && (
           <div className="flex gap-3 text-[10px] uppercase tracking-wider opacity-70">
             <span>Bosh</span><span>Katalog</span><span>Aloqa</span>
