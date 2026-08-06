@@ -111,7 +111,8 @@
     <script>
       (function () {
         try {
-          var raw = localStorage.getItem('site-assets-cache-v1');
+          try { localStorage.removeItem('site-assets-cache-v1'); } catch (e) {}
+          var raw = localStorage.getItem('site-assets-cache-v2');
           if (!raw) return;
           var parsed = JSON.parse(raw);
           var url = parsed && (parsed.favicon_url || parsed.logo_url);
@@ -133,26 +134,20 @@
     <!-- Clarity is loaded together with GA inside the deferred analytics block above. -->
     <title>Mebel — Premium Mebel va Interyer</title>
     <meta name="description" content="Mebel — premium mebel va interyer yechimlari. Divanlar, stollar, kreslolar va to&#39;liq xona dizayni. Zamonaviy, minimalist, sifatli.">
-    <meta name="author" content="OrisHome" />
+    <meta name="author" content="Mebel" />
 
     <meta property="og:type" content="website" />
-    
-    
     <meta name="twitter:card" content="summary_large_image" />
 
-    
-  
-  
-  
   <meta property="og:image" content="https://storage.googleapis.com/gpt-engineer-file-uploads/QQ1VGtThcIQIz0sGvAimaJVOwWU2/social-images/social-1780001972241-Frame_20.webp">
   <meta name="twitter:image" content="https://storage.googleapis.com/gpt-engineer-file-uploads/QQ1VGtThcIQIz0sGvAimaJVOwWU2/social-images/social-1780001972241-Frame_20.webp">
-  <link rel="canonical" href="https://orsihome.uz/" />
-  <meta property="og:url" content="https://orsihome.uz/" />
+  <link rel="canonical" href="https://demoproect.uz/" />
+  <meta property="og:url" content="https://demoproect.uz/" />
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Organization","name":"OrisHome","url":"https://orsihome.uz","description":"OrisHome — premium mebel va interyer yechimlari."}
+    {"@context":"https://schema.org","@type":"Organization","name":"Mebel","url":"https://demoproect.uz","description":"Mebel — premium mebel va interyer yechimlari."}
   </script>
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"WebSite","name":"OrisHome","url":"https://orsihome.uz","potentialAction":{"@type":"SearchAction","target":"https://orsihome.uz/catalog?search={search_term_string}","query-input":"required name=search_term_string"}}
+    {"@context":"https://schema.org","@type":"WebSite","name":"Mebel","url":"https://demoproect.uz","potentialAction":{"@type":"SearchAction","target":"https://demoproect.uz/catalog?search={search_term_string}","query-input":"required name=search_term_string"}}
   </script>
   <meta property="og:title" content="Mebel — Premium Mebel va Interyer">
   <meta name="twitter:title" content="Mebel — Premium Mebel va Interyer">

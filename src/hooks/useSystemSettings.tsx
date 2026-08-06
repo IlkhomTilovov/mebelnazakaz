@@ -69,7 +69,7 @@ type CachedSiteAssets = {
   favicon_url: string | null;
 };
 
-const SITE_ASSETS_CACHE_KEY = 'site-assets-cache-v1';
+const SITE_ASSETS_CACHE_KEY = 'site-assets-cache-v2';
 
 function getAssetVersion(url: string | null | undefined) {
   if (!url) return '0';
