@@ -68,8 +68,12 @@ export default function SetsAdmin() {
     setUploading(true);
     try {
       const webp = await convertImageToWebP(file);
-      const path = `sets/set-${Date.now()}.${webp.name.split('.').pop()}`;
-      const { error } = await supabase.storage.from('product-images').upload(path, webp, { contentType: webp.type });
+      // Fayl nomiga tayanmaymiz (bo'sh joy/kirill harflar InvalidKey xatosini beradi)
+      const ext = (webp.type.split('/')[1] || 'webp').replace(/[^a-z0-9]/gi, '') || 'webp';
+      const path = `sets/set-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+      const { error } = await supabase.storage
+        .from('product-images')
+        .upload(path, webp, { contentType: webp.type, upsert: true, cacheControl: '31536000' });
       if (error) throw error;
       const { data: { publicUrl } } = supabase.storage.from('product-images').getPublicUrl(path);
       setForm(f => ({ ...f, image: publicUrl }));
