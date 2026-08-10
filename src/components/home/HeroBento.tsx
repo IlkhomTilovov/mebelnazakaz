@@ -72,15 +72,16 @@ export function HeroBento({
               src={main.image}
               alt={mainTitle}
               priority
-              sizes="(max-width: 1024px) 100vw, 40vw"
-              width={900}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              width={1200}
               height={840}
-              wrapperClassName="absolute inset-y-0 right-0 w-[70%]"
-              className="w-full h-full object-cover object-left group-hover:scale-105 transition-transform duration-700 ease-luxe"
+              wrapperClassName="absolute inset-0"
+              className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-luxe"
             />
           )}
 
-          <div className="absolute inset-0 bg-gradient-to-r from-foreground via-foreground/85 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/40 to-foreground/10" />
+
           <div className="relative h-full p-6 lg:p-12 flex flex-col justify-between">
             <div>
               <span className="text-[10px] lg:text-xs font-semibold uppercase tracking-[0.24em] text-background/60">
