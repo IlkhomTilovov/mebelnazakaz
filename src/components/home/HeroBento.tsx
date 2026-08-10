@@ -152,27 +152,20 @@ function SetTile({
 
       <div className="relative h-full p-5 lg:p-7 flex flex-col justify-between">
         <div className="flex items-start justify-between gap-3">
-          <span
-            className={`text-[10px] font-semibold uppercase tracking-[0.2em] ${
-              wide ? 'text-muted-foreground' : 'text-media-foreground/70'
-            }`}
-          >
+          <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-media-foreground/70">
             {language === 'uz' ? 'Tayyor to‘plam' : 'Готовый комплект'}
           </span>
-          <ArrowUpRight
-            className={`w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
-              wide ? 'text-foreground' : 'text-media-foreground'
-            }`}
-          />
+          <ArrowUpRight className="w-4 h-4 shrink-0 text-media-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </div>
         <h2
-          className={`font-serif text-xl lg:text-3xl font-bold leading-tight ${
-            wide ? 'text-foreground max-w-[14ch]' : 'text-media-foreground'
+          className={`font-serif text-xl lg:text-3xl font-bold leading-tight text-media-foreground ${
+            wide ? 'max-w-[14ch]' : ''
           }`}
         >
           {title}
         </h2>
       </div>
+
     </Link>
   );
 }
