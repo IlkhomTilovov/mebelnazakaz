@@ -72,15 +72,16 @@ export function HeroBento({
               src={main.image}
               alt={mainTitle}
               priority
-              sizes="(max-width: 1024px) 100vw, 40vw"
-              width={900}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              width={1200}
               height={840}
-              wrapperClassName="absolute inset-y-0 right-0 w-[70%]"
-              className="w-full h-full object-cover object-left group-hover:scale-105 transition-transform duration-700 ease-luxe"
+              wrapperClassName="absolute inset-0"
+              className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-luxe"
             />
           )}
 
-          <div className="absolute inset-0 bg-gradient-to-r from-foreground via-foreground/85 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/40 to-foreground/10" />
+
           <div className="relative h-full p-6 lg:p-12 flex flex-col justify-between">
             <div>
               <span className="text-[10px] lg:text-xs font-semibold uppercase tracking-[0.24em] text-background/60">
@@ -140,37 +141,31 @@ function SetTile({
         <LazyImage
           src={set.image}
           alt={title}
-          wrapperClassName={wide ? 'absolute inset-y-0 right-0 w-[55%]' : 'absolute inset-0'}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-luxe"
+          wrapperClassName="absolute inset-0"
+          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-luxe"
         />
       )}
       {!wide && <div className="absolute inset-0 bg-black/45" />}
       {wide && (
-        <div className="absolute inset-0 bg-gradient-to-r from-secondary via-secondary/80 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/35 to-black/10" />
       )}
+
       <div className="relative h-full p-5 lg:p-7 flex flex-col justify-between">
         <div className="flex items-start justify-between gap-3">
-          <span
-            className={`text-[10px] font-semibold uppercase tracking-[0.2em] ${
-              wide ? 'text-muted-foreground' : 'text-media-foreground/70'
-            }`}
-          >
+          <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-media-foreground/70">
             {language === 'uz' ? 'Tayyor to‘plam' : 'Готовый комплект'}
           </span>
-          <ArrowUpRight
-            className={`w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
-              wide ? 'text-foreground' : 'text-media-foreground'
-            }`}
-          />
+          <ArrowUpRight className="w-4 h-4 shrink-0 text-media-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </div>
         <h2
-          className={`font-serif text-xl lg:text-3xl font-bold leading-tight ${
-            wide ? 'text-foreground max-w-[14ch]' : 'text-media-foreground'
+          className={`font-serif text-xl lg:text-3xl font-bold leading-tight text-media-foreground ${
+            wide ? 'max-w-[14ch]' : ''
           }`}
         >
           {title}
         </h2>
       </div>
+
     </Link>
   );
 }
