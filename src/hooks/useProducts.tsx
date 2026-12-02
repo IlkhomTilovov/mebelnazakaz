@@ -17,6 +17,7 @@ export interface Product {
   materials: string[] | null;
   sizes: string[] | null;
   colors: string[] | null;
+  color_variants?: unknown;
   fur_length: string[] | null;
   application: string[] | null;
   is_negotiable: boolean | null;

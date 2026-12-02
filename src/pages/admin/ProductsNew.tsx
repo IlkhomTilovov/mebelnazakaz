@@ -41,6 +41,8 @@ import { useAllPromoTiles } from '@/hooks/usePromoTiles';
 import { PROMO_ICONS } from '@/lib/promoIcons';
 import { Checkbox } from '@/components/ui/checkbox';
 import { AttributesEditor, ProductAttribute } from '@/components/admin/AttributesEditor';
+import { ColorVariantsEditor } from '@/components/admin/ColorVariantsEditor';
+import { parseColorVariants, type ProductColorVariant } from '@/lib/productColors';
 
 interface Category {
   id: string;
@@ -88,6 +90,7 @@ interface Product {
   variants_ru: string[] | null;
   promo_tile_ids: string[] | null;
   attributes?: ProductAttribute[] | null;
+  color_variants?: ProductColorVariant[];
 }
 
 interface FormData {
@@ -128,6 +131,7 @@ interface FormData {
   variants_ru: string[];
   promo_tile_ids: string[];
   attributes: ProductAttribute[];
+  color_variants: ProductColorVariant[];
 }
 
 const emptyForm: FormData = {
@@ -168,6 +172,7 @@ const emptyForm: FormData = {
   variants_ru: [],
   promo_tile_ids: [],
   attributes: [],
+  color_variants: [],
 };
 
 const ADMIN_PAGE_SIZE = 20;
@@ -191,6 +196,7 @@ export default function ProductsNew() {
   const [currentPage, setCurrentPage] = useState(1);
   const [slugError, setSlugError] = useState('');
   const [uploading, setUploading] = useState(false);
+  const [colorUploading, setColorUploading] = useState(false);
   const [activeTab, setActiveTab] = useState('basic');
   const [mediaModalOpen, setMediaModalOpen] = useState(false);
   const [mediaItems, setMediaItems] = useState<MediaItem[]>([]);
@@ -589,6 +595,7 @@ export default function ProductsNew() {
       variants_ru: (product as any).variants_ru || [],
       promo_tile_ids: (product as any).promo_tile_ids || [],
       attributes: Array.isArray((product as any).attributes) ? (product as any).attributes : [],
+      color_variants: parseColorVariants(product.color_variants),
     });
     setSlugError('');
     setActiveTab('basic');
@@ -685,6 +692,17 @@ export default function ProductsNew() {
   };
 
   const handleSubmit = async () => {
+    if (colorUploading) return;
+    if (formData.color_variants.some(v => !v.name_uz.trim() || !v.image)) {
+      toast({ variant: 'destructive', title: 'Rang ma’lumotlari to‘liq emas', description: 'Har bir rang uchun nom va rasmni tanlang.' });
+      setActiveTab('images');
+      return;
+    }
+    if (new Set(formData.color_variants.map(v => v.name_uz.trim().toLowerCase())).size !== formData.color_variants.length) {
+      toast({ variant: 'destructive', title: 'Rang nomlari takrorlanmasligi kerak' });
+      setActiveTab('images');
+      return;
+    }
     // Validate required fields
     if (!formData.name_uz || !formData.name_ru) {
       toast({ variant: 'destructive', title: 'Xatolik', description: 'Mahsulot nomini kiriting' });
@@ -721,10 +739,11 @@ export default function ProductsNew() {
       images: formData.images,
       materials: formData.materials.split(',').map(s => s.trim()).filter(Boolean),
       sizes: formData.sizes.split(',').map(s => s.trim()).filter(Boolean),
-      colors: formData.colors.split(',').map(s => s.trim()).filter(Boolean),
+      colors: [...new Set([...formData.colors.split(',').map(s => s.trim()).filter(Boolean), ...formData.color_variants.map(v => v.name_uz.trim())])],
       materials_ru: formData.materials_ru.split(',').map(s => s.trim()).filter(Boolean),
       sizes_ru: formData.sizes_ru.split(',').map(s => s.trim()).filter(Boolean),
-      colors_ru: formData.colors_ru.split(',').map(s => s.trim()).filter(Boolean),
+      colors_ru: [...new Set([...formData.colors_ru.split(',').map(s => s.trim()).filter(Boolean), ...formData.color_variants.map(v => v.name_ru.trim() || v.name_uz.trim())])],
+      color_variants: formData.color_variants.map(v => ({ ...v, name_uz: v.name_uz.trim(), name_ru: v.name_ru.trim() })),
       is_negotiable: formData.is_negotiable,
       in_stock: formData.in_stock,
       is_featured: formData.is_featured,
@@ -1490,6 +1509,12 @@ export default function ProductsNew() {
                   <span>{L.firstIsMain}</span>
                 </div>
               )}
+              <ColorVariantsEditor
+                value={formData.color_variants}
+                onChange={color_variants => setFormData(current => ({ ...current, color_variants }))}
+                onUploadingChange={setColorUploading}
+                images={mediaItems.filter(m => m.type === 'image').map(m => m.url)}
+              />
             </TabsContent>
 
             {/* Attributes Tab */}
@@ -1822,7 +1847,7 @@ export default function ProductsNew() {
 
           <DialogFooter className="mt-6">
             <Button variant="outline" onClick={() => setDialogOpen(false)}>{L.cancel}</Button>
-            <Button onClick={handleSubmit} disabled={!!slugError}>
+            <Button onClick={handleSubmit} disabled={!!slugError || colorUploading}>
               {selectedProduct ? L.save : L.create}
             </Button>
           </DialogFooter>

@@ -1,0 +1,2 @@
+ALTER TABLE public.products ADD COLUMN IF NOT EXISTS color_variants jsonb NOT NULL DEFAULT '[]'::jsonb;
+COMMENT ON COLUMN public.products.color_variants IS 'Color variants: array of {id, name_uz, name_ru, image}. Existing product access policies apply.';

@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { parseColorVariants, colorLabel, colorGallery } from '@/lib/productColors';
 import { ArrowLeft, Star, ShoppingBag, MessageCircle, Phone, Check, Loader2, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Carousel, CarouselContent, CarouselItem } from '@/components/ui/carousel';
@@ -24,6 +25,8 @@ interface MediaItem {
 export default function ProductDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const requestedColor = searchParams.get('color');
   const { language, t } = useLanguage();
   const { addItem, isInCart } = useCart();
   const { isAdmin } = useAuth();
@@ -136,14 +139,17 @@ export default function ProductDetails() {
 
   const imageItems = mediaItems.filter(m => m.type === 'image');
   const videoItems = mediaItems.filter(m => m.type === 'video');
-  const galleryImages = imageItems.map(m => m.url);
+  const variants = useMemo(() => parseColorVariants(product?.color_variants), [product?.color_variants]);
+  const galleryImages = colorGallery(imageItems.map(m => m.url), variants);
 
   // Reset selected image when product changes
   useEffect(() => {
-    setSelectedImage(0);
+    const variant = variants.find(v => v.id === requestedColor) || variants[0];
+    const imageIndex = variant ? galleryImages.indexOf(variant.image) : 0;
+    setSelectedImage(Math.max(0, imageIndex));
     setSelectedSize('');
-    setSelectedColor('');
-  }, [product?.id]);
+    setSelectedColor(variant ? colorLabel(variant, language) : '');
+  }, [product?.id, variants, requestedColor, language]);
 
   if (loading) {
     return (
@@ -198,7 +204,7 @@ export default function ProductDetails() {
   const images = galleryImages;
   const materials = (language === 'ru' && (product as any).materials_ru?.length ? (product as any).materials_ru : product.materials) || [];
   const sizes = (language === 'ru' && (product as any).sizes_ru?.length ? (product as any).sizes_ru : product.sizes) || [];
-  const colors = (language === 'ru' && (product as any).colors_ru?.length ? (product as any).colors_ru : product.colors) || [];
+  const colors: string[] = [...new Set<string>([...((language === 'ru' && (product as any).colors_ru?.length ? (product as any).colors_ru : product.colors) || []), ...variants.map(v => colorLabel(v, language))])];
   const price = product.price || 0;
 
   // Get category name
@@ -348,17 +354,24 @@ export default function ProductDetails() {
               <div className="mb-6">
                 <label className="text-sm font-medium mb-2 block">{t.products.colors}</label>
                 <div className="flex flex-wrap gap-2">
-                  {colors.map(color => (
-                    <button
+                  {colors.map(color => {
+                    const variant = variants.find(v => colorLabel(v, language) === color);
+                    return <Button
+                      variant="outline"
                       key={color}
-                      onClick={() => setSelectedColor(color)}
-                      className={`px-4 py-2 rounded-lg border text-sm transition-colors ${
+                      aria-pressed={selectedColor === color}
+                      onClick={() => {
+                        setSelectedColor(color);
+                        setSelectedImage(variant ? Math.max(0, images.indexOf(variant.image)) : 0);
+                      }}
+                      className={`h-auto gap-2 px-3 py-2 rounded-lg border text-sm transition-colors ${
                         selectedColor === color ? 'border-primary bg-primary text-primary-foreground' : 'border-border hover:border-primary'
                       }`}
                     >
+                      {variant && <LazyImage src={variant.image} alt="" className="h-full w-full object-cover" wrapperClassName="h-8 w-8 shrink-0 overflow-hidden rounded-full" />}
                       {color}
-                    </button>
-                  ))}
+                    </Button>;
+                  })}
                 </div>
               </div>
             )}
@@ -396,7 +409,10 @@ export default function ProductDetails() {
               <Button
                 size="lg"
                 className="w-full gap-2 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground font-medium"
-                onClick={() => addItem(product as any, 1, selectedSize, selectedColor)}
+                onClick={() => {
+                  const variant = variants.find(v => colorLabel(v, language) === selectedColor);
+                  addItem({ ...product, images: variant ? [variant.image, ...images.filter(image => image !== variant.image)] : product.images } as any, 1, selectedSize, selectedColor);
+                }}
                 disabled={inCart || !product.in_stock}
               >
                 {inCart ? <Check className="w-5 h-5" /> : <ShoppingBag className="w-5 h-5" />}

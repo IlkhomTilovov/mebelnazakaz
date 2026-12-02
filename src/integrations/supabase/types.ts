@@ -445,6 +445,7 @@ export type Database = {
           application: string[] | null
           attributes: NonNullable<Json>
           category_id: string | null
+          color_variants: NonNullable<Json>
           colors: string[] | null
           colors_ru: string[]
           created_at: string
@@ -497,6 +498,7 @@ export type Database = {
           application?: string[] | null
           attributes?: NonNullable<Json>
           category_id?: string | null
+          color_variants?: NonNullable<Json>
           colors?: string[] | null
           colors_ru?: string[]
           created_at?: string
@@ -548,6 +550,7 @@ export type Database = {
           application?: string[] | null
           attributes?: NonNullable<Json>
           category_id?: string | null
+          color_variants?: NonNullable<Json>
           colors?: string[] | null
           colors_ru?: string[]
           created_at?: string
