@@ -94,7 +94,7 @@ export function ProductCard({ product, eager = false, imageAspect = 'aspect-squa
                 return (
                   <Tooltip key={variant.id}>
                     <TooltipTrigger asChild>
-                      <Button variant="ghost" size="icon" aria-label={colorLabel(variant, language)} aria-pressed={selected} onClick={() => setSelectedVariantId(variant.id)} className={`relative h-10 w-10 shrink-0 rounded-full border p-1.5 transition-colors motion-reduce:transition-none [&_svg]:size-full ${selected ? 'border-primary bg-primary/5 hover:bg-primary/5' : 'border-transparent hover:border-border hover:bg-muted/50'}`}>
+                      <Button variant="ghost" size="icon" aria-label={colorLabel(variant, language)} aria-pressed={selected} onClick={() => setSelectedVariantId(variant.id)} className={`relative h-10 w-10 shrink-0 rounded-full transition-opacity motion-reduce:transition-none [&_svg]:size-full ${selected ? '' : 'opacity-80 hover:opacity-100'}`}>
                         <ColorSwatch variant={variant} />
                         {selected && <span className="absolute -bottom-0.5 -right-0.5 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-background bg-primary text-primary-foreground"><Check className="!h-2 !w-2" strokeWidth={3} /></span>}
                       </Button>
