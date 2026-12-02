@@ -1,3 +1,4 @@
+import { ColorSwatch } from '@/components/ColorSwatch';
 import { useState, useEffect, useMemo } from 'react';
 import { useParams, Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { parseColorVariants, colorLabel, colorGallery } from '@/lib/productColors';
@@ -368,7 +369,7 @@ export default function ProductDetails() {
                         selectedColor === color ? 'border-primary bg-primary text-primary-foreground' : 'border-border hover:border-primary'
                       }`}
                     >
-                      {variant && <LazyImage src={variant.image} alt="" className="h-full w-full object-cover" wrapperClassName="h-8 w-8 shrink-0 overflow-hidden rounded-full" />}
+                      {variant && <ColorSwatch variant={variant} className="h-8 w-8" />}
                       {color}
                     </Button>;
                   })}
@@ -411,7 +412,7 @@ export default function ProductDetails() {
                 className="w-full gap-2 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground font-medium"
                 onClick={() => {
                   const variant = variants.find(v => colorLabel(v, language) === selectedColor);
-                  addItem({ ...product, images: variant ? [variant.image, ...images.filter(image => image !== variant.image)] : product.images } as any, 1, selectedSize, selectedColor);
+                  addItem({ ...product, images: variant?.image ? [variant.image, ...images.filter(image => image !== variant.image)] : product.images } as any, 1, selectedSize, selectedColor);
                 }}
                 disabled={inCart || !product.in_stock}
               >

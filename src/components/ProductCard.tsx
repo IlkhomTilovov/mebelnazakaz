@@ -1,3 +1,4 @@
+import { ColorSwatch } from '@/components/ColorSwatch';
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { colorLabel, parseColorVariants, type ProductColorVariant } from '@/lib/productColors';
@@ -82,7 +83,7 @@ export function ProductCard({ product, eager = false, imageAspect = 'aspect-squa
             <div className="flex gap-2 overflow-x-auto py-1" aria-label="Mahsulot ranglari">
               {variants.map(variant => (
                 <Button key={variant.id} variant="outline" size="icon" aria-label={colorLabel(variant, language)} title={colorLabel(variant, language)} aria-pressed={selectedVariant?.id === variant.id} onClick={() => setSelectedVariantId(variant.id)} className={`h-9 w-9 shrink-0 overflow-hidden rounded-full p-0 ${selectedVariant?.id === variant.id ? 'border-primary ring-2 ring-primary ring-offset-2 ring-offset-background' : 'border-border'}`}>
-                  <LazyImage src={variant.image} alt="" className="h-full w-full object-cover" wrapperClassName="h-full w-full" />
+                  <ColorSwatch variant={variant} />
                 </Button>
               ))}
             </div>
@@ -114,7 +115,7 @@ export function ProductCard({ product, eager = false, imageAspect = 'aspect-squa
                 name_uz: product.name_uz,
                 name_ru: product.name_ru,
                 price,
-                images: selectedVariant ? [selectedVariant.image, ...images.filter(image => image !== selectedVariant.image)] : images,
+                images: selectedVariant?.image ? [selectedVariant.image, ...images.filter(image => image !== selectedVariant.image)] : images,
               };
               addItem(cartProduct as any, 1, undefined, selectedColor || undefined);
             }

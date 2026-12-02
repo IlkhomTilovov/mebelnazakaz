@@ -42,7 +42,7 @@ import { PROMO_ICONS } from '@/lib/promoIcons';
 import { Checkbox } from '@/components/ui/checkbox';
 import { AttributesEditor, ProductAttribute } from '@/components/admin/AttributesEditor';
 import { ColorVariantsEditor } from '@/components/admin/ColorVariantsEditor';
-import { parseColorVariants, type ProductColorVariant } from '@/lib/productColors';
+import { parseColorVariants, isColorHex, type ProductColorVariant } from '@/lib/productColors';
 
 interface Category {
   id: string;
@@ -196,7 +196,6 @@ export default function ProductsNew() {
   const [currentPage, setCurrentPage] = useState(1);
   const [slugError, setSlugError] = useState('');
   const [uploading, setUploading] = useState(false);
-  const [colorUploading, setColorUploading] = useState(false);
   const [activeTab, setActiveTab] = useState('basic');
   const [mediaModalOpen, setMediaModalOpen] = useState(false);
   const [mediaItems, setMediaItems] = useState<MediaItem[]>([]);
@@ -692,9 +691,8 @@ export default function ProductsNew() {
   };
 
   const handleSubmit = async () => {
-    if (colorUploading) return;
-    if (formData.color_variants.some(v => !v.name_uz.trim() || !v.image)) {
-      toast({ variant: 'destructive', title: 'Rang ma’lumotlari to‘liq emas', description: 'Har bir rang uchun nom va rasmni tanlang.' });
+    if (formData.color_variants.some(v => !v.name_uz.trim() || (!v.image && !isColorHex(v.hex)))) {
+      toast({ variant: 'destructive', title: 'Rang ma’lumotlari to‘liq emas', description: 'Har bir rang uchun nom va rangni tanlang.' });
       setActiveTab('images');
       return;
     }
@@ -1512,8 +1510,6 @@ export default function ProductsNew() {
               <ColorVariantsEditor
                 value={formData.color_variants}
                 onChange={color_variants => setFormData(current => ({ ...current, color_variants }))}
-                onUploadingChange={setColorUploading}
-                images={mediaItems.filter(m => m.type === 'image').map(m => m.url)}
               />
             </TabsContent>
 
@@ -1847,7 +1843,7 @@ export default function ProductsNew() {
 
           <DialogFooter className="mt-6">
             <Button variant="outline" onClick={() => setDialogOpen(false)}>{L.cancel}</Button>
-            <Button onClick={handleSubmit} disabled={!!slugError || colorUploading}>
+            <Button onClick={handleSubmit} disabled={!!slugError}>
               {selectedProduct ? L.save : L.create}
             </Button>
           </DialogFooter>
