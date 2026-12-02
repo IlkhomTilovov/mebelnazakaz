@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { colorLabel, parseColorVariants, type ProductColorVariant } from '@/lib/productColors';
 import { ShoppingBag, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useLanguage } from '@/hooks/useLanguage';
 import { useCart } from '@/hooks/useCart';
 import { LazyImage } from '@/components/LazyImage';
@@ -79,15 +80,30 @@ export function ProductCard({ product, eager = false, imageAspect = 'aspect-squa
 
       <div className={`flex flex-col flex-1 ${compact ? 'p-1.5 md:p-2' : 'p-3 md:p-5'}`}>
         {variants.length > 0 && (
-          <div className="mb-3 space-y-2">
-            <div className="flex gap-2 overflow-x-auto py-1" aria-label="Mahsulot ranglari">
-              {variants.map(variant => (
-                <Button key={variant.id} variant="outline" size="icon" aria-label={colorLabel(variant, language)} title={colorLabel(variant, language)} aria-pressed={selectedVariant?.id === variant.id} onClick={() => setSelectedVariantId(variant.id)} className={`h-9 w-9 shrink-0 overflow-hidden rounded-full p-0 ${selectedVariant?.id === variant.id ? 'border-primary ring-2 ring-primary ring-offset-2 ring-offset-background' : 'border-border'}`}>
-                  <ColorSwatch variant={variant} />
-                </Button>
-              ))}
+          <div className="mb-3 space-y-2.5 border-b border-border/60 pb-3">
+            <div className="flex min-w-0 items-baseline justify-between gap-2 text-xs">
+              <p className="min-w-0 truncate text-muted-foreground">
+                {language === 'uz' ? 'Rang' : 'Цвет'}<span className="mx-1.5 text-border">/</span>
+                <span className="font-medium capitalize text-foreground" aria-live="polite">{selectedColor}</span>
+              </p>
+              <span className="shrink-0 tabular-nums text-muted-foreground">{variants.length}</span>
             </div>
-            <p className="truncate text-xs text-muted-foreground">{selectedColor}</p>
+            <div className="flex gap-1.5 overflow-x-auto px-0.5 pb-1 pt-0.5" aria-label="Mahsulot ranglari">
+              {variants.map(variant => {
+                const selected = selectedVariant?.id === variant.id;
+                return (
+                  <Tooltip key={variant.id}>
+                    <TooltipTrigger asChild>
+                      <Button variant="ghost" size="icon" aria-label={colorLabel(variant, language)} aria-pressed={selected} onClick={() => setSelectedVariantId(variant.id)} className={`relative h-10 w-10 shrink-0 rounded-full border p-1.5 transition-colors motion-reduce:transition-none [&_svg]:size-full ${selected ? 'border-primary bg-primary/5 hover:bg-primary/5' : 'border-transparent hover:border-border hover:bg-muted/50'}`}>
+                        <ColorSwatch variant={variant} />
+                        {selected && <span className="absolute -bottom-0.5 -right-0.5 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-background bg-primary text-primary-foreground"><Check className="!h-2 !w-2" strokeWidth={3} /></span>}
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent side="top">{colorLabel(variant, language)}</TooltipContent>
+                  </Tooltip>
+                );
+              })}
+            </div>
           </div>
         )}
         {price > 0 && (
